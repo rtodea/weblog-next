@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="generator" content="Observable Framework v1.13.3">
+<title>Blue to Red | Weblog (preview)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="preload" as="style" href="./_observablehq/theme-air,near-midnight.dcdbf18e.css">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="stylesheet" type="text/css" href="./_observablehq/theme-air,near-midnight.dcdbf18e.css">
+<link rel="modulepreload" href="./_observablehq/client.ac93d6e6.js">
+<link rel="modulepreload" href="./_observablehq/runtime.e080113b.js">
+<link rel="modulepreload" href="./_observablehq/stdlib.cbc6fef6.js">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* GitLab Sans (OFL-1.1). The browser downloads it only when the sans-serif face is in use. */
+@font-face {
+  font-family: "GitLab Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@gitlab/fonts@1.3.1/gitlab-sans/GitLabSans.woff2") format("woff2");
+}
+@font-face {
+  font-family: "GitLab Sans";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@gitlab/fonts@1.3.1/gitlab-sans/GitLabSans-Italic.woff2") format("woff2");
+}
+html[data-font="sans"] {
+  --sans-serif: "GitLab Sans", -apple-system, BlinkMacSystemFont, "avenir next", avenir, helvetica,
+    "helvetica neue", ubuntu, roboto, noto, "segoe ui", arial, sans-serif;
+}
+html[data-font="sans"] body { font-family: var(--sans-serif); }
+html[data-theme="light"] {
+  --syntax-keyword: #d73a49;
+  --syntax-entity: #6f42c1;
+  --syntax-constant: #005cc5;
+  --syntax-string: #032f62;
+  --syntax-variable: #e36209;
+  --syntax-comment: var(--theme-foreground-muted);
+  --syntax-entity-tag: #22863a;
+  --syntax-storage-modifier-import: #24292e;
+  --syntax-markup-heading: #005cc5;
+  --syntax-markup-list: #735c0f;
+  --syntax-markup-italic: #24292e;
+  --syntax-markup-bold: #24292e;
+  --syntax-markup-inserted: #22863a;
+  --syntax-markup-inserted-background: #f0fff4;
+  --syntax-markup-deleted: #b31d28;
+  --syntax-markup-deleted-background: #ffeef0;
+}
+
+html[data-theme="light"] {
+  --theme-background-b: color-mix(in srgb, var(--theme-foreground) 4%, var(--theme-background-a));
+  --theme-background: var(--theme-background-a);
+  --theme-background-alt: var(--theme-background-b);
+  --theme-foreground-alt: color-mix(in srgb, var(--theme-foreground) 90%, var(--theme-background-a));
+  --theme-foreground-muted: color-mix(in srgb, var(--theme-foreground) 60%, var(--theme-background-a));
+  --theme-foreground-faint: color-mix(in srgb, var(--theme-foreground) 50%, var(--theme-background-a));
+  --theme-foreground-fainter: color-mix(in srgb, var(--theme-foreground) 30%, var(--theme-background-a));
+  --theme-foreground-faintest: color-mix(in srgb, var(--theme-foreground) 14%, var(--theme-background-a));
+  color-scheme: light;
+}
+
+html[data-theme="light"] {
+  --theme-foreground: #1b1e23;
+  --theme-foreground-focus: #3b5fc0;
+  --theme-background-a: #ffffff;
+}
+
+html[data-theme="dark"] {
+  --syntax-keyword: #ff7b72;
+  --syntax-entity: #d2a8ff;
+  --syntax-constant: #79c0ff;
+  --syntax-string: #a5d6ff;
+  --syntax-variable: #ffa657;
+  --syntax-comment: var(--theme-foreground-muted);
+  --syntax-entity-tag: #7ee787;
+  --syntax-storage-modifier-import: #c9d1d9;
+  --syntax-markup-heading: #1f6feb;
+  --syntax-markup-list: #f2cc60;
+  --syntax-markup-italic: #c9d1d9;
+  --syntax-markup-bold: #c9d1d9;
+  --syntax-markup-inserted: #aff5b4;
+  --syntax-markup-inserted-background: #033a16;
+  --syntax-markup-deleted: #ffdcd7;
+  --syntax-markup-deleted-background: #67060c;
+}
+
+html[data-theme="dark"] {
+  --theme-background-a: color-mix(in srgb, var(--theme-foreground) 4%, var(--theme-background-b));
+  --theme-background: var(--theme-background-a);
+  --theme-background-alt: var(--theme-background-b);
+  --theme-foreground-alt: color-mix(in srgb, var(--theme-foreground) 90%, var(--theme-background-b));
+  --theme-foreground-muted: color-mix(in srgb, var(--theme-foreground) 60%, var(--theme-background-b));
+  --theme-foreground-faint: color-mix(in srgb, var(--theme-foreground) 50%, var(--theme-background-b));
+  --theme-foreground-fainter: color-mix(in srgb, var(--theme-foreground) 30%, var(--theme-background-b));
+  --theme-foreground-faintest: color-mix(in srgb, var(--theme-foreground) 14%, var(--theme-background-b));
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] {
+  --theme-foreground: #dfdfd6;
+  --theme-foreground-focus: oklch(0.712564 0.257662 265.758);
+  --theme-background-b: #161616;
+}
+
+.reader-prefs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 1.25rem;
+  color: var(--theme-foreground-muted);
+}
+.reader-prefs div { display: flex; }
+.reader-prefs button {
+  min-height: 36px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--theme-foreground-fainter);
+  background: none;
+  color: inherit;
+  font: 15px var(--sans-serif);
+  cursor: pointer;
+}
+.reader-prefs button:first-child { border-radius: 6px 0 0 6px; }
+.reader-prefs button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.reader-prefs button[data-value="serif"] { font-family: var(--serif); }
+.reader-prefs button[aria-pressed="true"] {
+  background: var(--theme-foreground-faintest);
+  color: var(--theme-foreground);
+  font-weight: 600;
+}
+@media print { .reader-prefs { display: none; } }
+</style>
+<script>
+(() => {
+  const root = document.documentElement;
+  const read = (key) => { try { return localStorage.getItem("weblog-" + key); } catch { return null; } };
+  const write = (key, value) => { try { localStorage.setItem("weblog-" + key, value); } catch {} };
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const font = read("font");
+  const phone = window.matchMedia("(max-width: 640px)").matches;
+  root.dataset.font = font === "serif" || font === "sans" ? font : phone ? "sans" : "serif";
+  const theme = read("theme");
+  if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+
+  const current = {
+    font: () => root.dataset.font,
+    theme: () => root.dataset.theme || (systemDark.matches ? "dark" : "light")
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const main = document.querySelector("#observablehq-main");
+    if (!main) return;
+    const group = (pref, label, options) =>
+      '<div role="group" aria-label="' + label + '">' + options.map(([value, text]) =>
+        '<button type="button" data-pref="' + pref + '" data-value="' + value + '">' + text + '</button>').join("") + '</div>';
+    const bar = document.createElement("div");
+    bar.className = "reader-prefs";
+    bar.innerHTML = group("font", "Text font", [["serif", "Serif"], ["sans", "Sans"]])
+      + group("theme", "Color theme", [["light", "Light"], ["dark", "Dark"]]);
+    const sync = () => {
+      for (const b of bar.querySelectorAll("button")) {
+        b.setAttribute("aria-pressed", String(b.dataset.value === current[b.dataset.pref]()));
+      }
+    };
+    bar.addEventListener("click", (event) => {
+      const b = event.target.closest("button[data-pref]");
+      if (!b) return;
+      root.dataset[b.dataset.pref] = b.dataset.value;
+      write(b.dataset.pref, b.dataset.value);
+      sync();
+    });
+    systemDark.addEventListener("change", sync);
+    sync();
+    main.prepend(bar);
+  });
+})();
+</script>
+<script type="module">
+
+import "./_observablehq/client.ac93d6e6.js";
+
+</script>
+</head>
+<body>
+<input id="observablehq-sidebar-toggle" type="checkbox" title="Toggle sidebar">
+<label id="observablehq-sidebar-backdrop" for="observablehq-sidebar-toggle"></label>
+<nav id="observablehq-sidebar">
+  <ol>
+    <label id="observablehq-sidebar-close" for="observablehq-sidebar-toggle"></label>
+    <li class="observablehq-link"><a href="./">Weblog (preview)</a></li>
+  </ol>
+  <ol>
+    <li class="observablehq-link"><a href="./understanding-the-p-value">Understanding the p-Value</a></li>
+    <li class="observablehq-link"><a href="./nodejs-unit-test-starter">Node.js Unit Test Starter</a></li>
+  </ol>
+</nav>
+<script>{const e=document.querySelector("#observablehq-sidebar"),o=document.querySelector("#observablehq-sidebar-toggle"),r=sessionStorage.getItem("observablehq-sidebar");r?o.checked=r==="true":o.indeterminate=!0;for(const t of document.querySelectorAll("#observablehq-sidebar summary")){const s=t.parentElement;switch(sessionStorage.getItem(`observablehq-sidebar:${t.textContent}`)){case"true":s.open=!0;break;case"false":s.classList.contains("observablehq-section-active")||(s.open=!1);break}}addEventListener("beforeunload",()=>sessionStorage.setItem("observablehq-sidebar-scrolly",`${e.scrollTop}`));const a=sessionStorage.getItem("observablehq-sidebar-scrolly");a!=null&&(e.style.cssText="overflow: hidden;",e.scrollTop=+a,e.style.cssText="");}</script>
+<div id="observablehq-center">
+<aside id="observablehq-toc" data-selector="h1:not(:first-of-type)[id], h2:first-child[id], :not(h1) + h2[id]">
+<nav>
+<div>Contents</div>
+<ol>
+<li class="observablehq-secondary-link"><a href="#requirements">Requirements</a></li>
+<li class="observablehq-secondary-link"><a href="#breakdown">Breakdown</a></li>
+<li class="observablehq-secondary-link"><a href="#implementation-steps">Implementation Steps</a></li>
+</ol>
+</nav>
+</aside>
+<main id="observablehq-main" class="observablehq">
+<h1 id="blue-to-red" tabindex="-1"><a class="observablehq-header-anchor" href="#blue-to-red">Blue to Red</a></h1>
+<p>Let's imagine the following scenario.</p>
+<p>We have two apps, one called <em>Blue</em>, and another called <em>Red</em>, both used
+in the life of a software developer.</p>
+<h3 id="when-is-blue-useful" tabindex="-1"><a class="observablehq-header-anchor" href="#when-is-blue-useful">When is Blue useful?</a></h3>
+<ul>
+<li>creating tickets for requested bugs and features</li>
+<li>logging work hours</li>
+</ul>
+<h3 id="when-is-red-useful" tabindex="-1"><a class="observablehq-header-anchor" href="#when-is-red-useful">When is Red useful?</a></h3>
+<ul>
+<li>billing the work hours to the client</li>
+<li>submitting timesheets</li>
+</ul>
+<p>At a regular interval, one copies the entries from Blue to Red by hand.</p>
+<p>It is a tedious process and very error prone.</p>
+<p>You would not want to forget some work hours, use wrong task codes, etc.</p>
+<p>Leaving aside a similar analysis to <a href="https://xkcd.com/1205/" target="_blank" rel="noopener noreferrer"><em>Is it worth the time</em></a>
+we would like to automate the transition process.</p>
+<h2 id="requirements" tabindex="-1"><a class="observablehq-header-anchor" href="#requirements">Requirements</a></h2>
+<p>Input:</p>
+<ol>
+<li>credentials for the Blue app</li>
+<li>credentials for the Red app</li>
+<li>interval (start and end date)</li>
+</ol>
+<p>Output:</p>
+<ol>
+<li>timesheets created in Red app</li>
+</ol>
+<h2 id="breakdown" tabindex="-1"><a class="observablehq-header-anchor" href="#breakdown">Breakdown</a></h2>
+<h3 id="blue-app" tabindex="-1"><a class="observablehq-header-anchor" href="#blue-app">Blue app</a></h3>
+<p>It has a CSV export feature that can provide the following columns:</p>
+<ul>
+<li>Project</li>
+<li>Issue Type</li>
+<li>Key</li>
+<li>Summary</li>
+<li>Priority</li>
+<li>"Billing - Project"</li>
+<li>Date Started</li>
+<li>Username</li>
+<li>Display Name</li>
+<li>Time Spent (h)</li>
+<li>Work Description</li>
+</ul>
+<h3 id="red-app" tabindex="-1"><a class="observablehq-header-anchor" href="#red-app">Red app</a></h3>
+<p><em>Add new timesheet</em> form:</p>
+<ul>
+<li>Name --- it is actually the project name</li>
+<li>Start date --- it should be se to one 2 dates (1st or 16th of the current month)</li>
+</ul>
+<p><em>Edit timesheet</em> form contains a <em>Time Entries</em> table:</p>
+<ul>
+<li>Date</li>
+<li>Task code --- relevant ones are <code>*-EST</code>, <code>*-WEB</code></li>
+<li>Blue number --- ticket identifier</li>
+<li>Task Description --- ticket title</li>
+<li>Hours</li>
+</ul>
+<h2 id="implementation-steps" tabindex="-1"><a class="observablehq-header-anchor" href="#implementation-steps">Implementation Steps</a></h2>
+<ol>
+<li>Manually export from Blue the CSV report into <code>exportData.csv</code></li>
+<li>Split <code>exportData.csv</code> into per billing project entries
+<ol>
+<li>what happens when some tickets lack the "Billing - Project" field?
+<ol>
+<li>generate <code>no-billing.csv</code> file</li>
+</ol>
+</li>
+<li>some are known to apply to different project regardless of the one assigned
+<ol>
+<li><code>special-tickets-in.csv</code> file for those must be provided</li>
+<li><code>special-tickets-out.csv</code> file will be generated with the correct entries</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>For each billing project create a CSV report with the Red columns</li>
+<li>Import the CSV into Red
+<ol>
+<li>use a web driver to put the correct entries (e.g. <a href="http://webdriver.io/" target="_blank" rel="noopener noreferrer"><code>webdriver.io</code></a>)</li>
+<li>use a <a href="https://github.com/OpenUserJs/OpenUserJS.org/wiki/Userscript-beginners-HOWTO" target="_blank" rel="noopener noreferrer"><code>*.user.js</code></a>
+triggered by <a href="https://github.com/OpenUserJs/OpenUserJS.org/wiki/Tampermonkey-for-Chrome" target="_blank" rel="noopener noreferrer"><code>Tampermonkey</code></a></li>
+</ol>
+</li>
+</ol>
+</main>
+<footer id="observablehq-footer">
+<div>Built with <a href="https://observablehq.com/" target="_blank" rel="noopener noreferrer">Observable</a> on <a title="2026-12-19T14:27:29">Dec 19, 2026</a>.</div>
+</footer>
+</div>
+</body>
+</html>

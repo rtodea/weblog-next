@@ -1,0 +1,3569 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="generator" content="Observable Framework v1.13.3">
+<title>Understanding the p-Value | Weblog (preview)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="preload" as="style" href="./_observablehq/theme-air,near-midnight.dcdbf18e.css">
+<link rel="preload" as="style" href="./_observablehq/stdlib/inputs.ea9fd553.css">
+<link rel="preload" as="style" href="./_npm/katex@0.19.1/dist/katex.min.css">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="stylesheet" type="text/css" href="./_observablehq/theme-air,near-midnight.dcdbf18e.css">
+<link rel="stylesheet" type="text/css" href="./_observablehq/stdlib/inputs.ea9fd553.css">
+<link rel="stylesheet" type="text/css" href="./_npm/katex@0.19.1/dist/katex.min.css">
+<link rel="modulepreload" href="./_observablehq/client.ac93d6e6.js">
+<link rel="modulepreload" href="./_observablehq/runtime.e080113b.js">
+<link rel="modulepreload" href="./_observablehq/stdlib.cbc6fef6.js">
+<link rel="modulepreload" href="./_npm/d3@7.9.2/172963d6.js">
+<link rel="modulepreload" href="./_npm/htl@1.0.0/11521f02.js">
+<link rel="modulepreload" href="./_observablehq/stdlib/inputs.6ebee93f.js">
+<link rel="modulepreload" href="./_npm/@observablehq/plot@0.6.19/2e9f152c.js">
+<link rel="modulepreload" href="./_observablehq/stdlib/tex.ffc10a04.js">
+<link rel="modulepreload" href="./_npm/isoformat@0.2.1/604cb63b.js">
+<link rel="modulepreload" href="./_npm/katex@0.19.1/944497fe.js">
+<link rel="modulepreload" href="./_npm/d3-array@3.2.5/52d144d7.js">
+<link rel="modulepreload" href="./_npm/d3-axis@3.0.1/c0e5fbdf.js">
+<link rel="modulepreload" href="./_npm/d3-brush@3.0.1/321ca391.js">
+<link rel="modulepreload" href="./_npm/d3-chord@3.0.2/468a53d3.js">
+<link rel="modulepreload" href="./_npm/d3-color@3.1.1/91613843.js">
+<link rel="modulepreload" href="./_npm/d3-contour@4.0.3/8e79d948.js">
+<link rel="modulepreload" href="./_npm/d3-delaunay@6.0.6/d6c84ddb.js">
+<link rel="modulepreload" href="./_npm/d3-dispatch@3.0.2/a70bd0ef.js">
+<link rel="modulepreload" href="./_npm/d3-drag@3.0.1/47229f37.js">
+<link rel="modulepreload" href="./_npm/d3-dsv@3.0.2/4a4147a2.js">
+<link rel="modulepreload" href="./_npm/d3-ease@3.0.2/ca4f77fd.js">
+<link rel="modulepreload" href="./_npm/d3-fetch@3.0.2/eef84249.js">
+<link rel="modulepreload" href="./_npm/d3-force@3.0.1/c1b23a7b.js">
+<link rel="modulepreload" href="./_npm/d3-format@3.1.3/b1442952.js">
+<link rel="modulepreload" href="./_npm/d3-geo@3.1.2/e07dc79e.js">
+<link rel="modulepreload" href="./_npm/d3-hierarchy@3.1.3/d3b0a1aa.js">
+<link rel="modulepreload" href="./_npm/d3-interpolate@3.0.2/6de199be.js">
+<link rel="modulepreload" href="./_npm/d3-path@3.1.1/9eb769d3.js">
+<link rel="modulepreload" href="./_npm/d3-polygon@3.0.2/93595b54.js">
+<link rel="modulepreload" href="./_npm/d3-quadtree@3.0.2/80bafd54.js">
+<link rel="modulepreload" href="./_npm/d3-random@3.0.2/8bf3f736.js">
+<link rel="modulepreload" href="./_npm/d3-scale@4.0.3/d15d690b.js">
+<link rel="modulepreload" href="./_npm/d3-scale-chromatic@3.1.1/287966da.js">
+<link rel="modulepreload" href="./_npm/d3-selection@3.0.1/c4158eb5.js">
+<link rel="modulepreload" href="./_npm/d3-shape@3.2.1/a41eab18.js">
+<link rel="modulepreload" href="./_npm/d3-time@3.1.1/acaa76bc.js">
+<link rel="modulepreload" href="./_npm/d3-time-format@4.1.1/d561e9cd.js">
+<link rel="modulepreload" href="./_npm/d3-timer@3.0.2/ea7e7cf7.js">
+<link rel="modulepreload" href="./_npm/d3-transition@3.0.2/f861168f.js">
+<link rel="modulepreload" href="./_npm/d3-zoom@3.0.1/c1f09323.js">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* GitLab Sans (OFL-1.1). The browser downloads it only when the sans-serif face is in use. */
+@font-face {
+  font-family: "GitLab Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@gitlab/fonts@1.3.1/gitlab-sans/GitLabSans.woff2") format("woff2");
+}
+@font-face {
+  font-family: "GitLab Sans";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@gitlab/fonts@1.3.1/gitlab-sans/GitLabSans-Italic.woff2") format("woff2");
+}
+html[data-font="sans"] {
+  --sans-serif: "GitLab Sans", -apple-system, BlinkMacSystemFont, "avenir next", avenir, helvetica,
+    "helvetica neue", ubuntu, roboto, noto, "segoe ui", arial, sans-serif;
+}
+html[data-font="sans"] body { font-family: var(--sans-serif); }
+html[data-theme="light"] {
+  --syntax-keyword: #d73a49;
+  --syntax-entity: #6f42c1;
+  --syntax-constant: #005cc5;
+  --syntax-string: #032f62;
+  --syntax-variable: #e36209;
+  --syntax-comment: var(--theme-foreground-muted);
+  --syntax-entity-tag: #22863a;
+  --syntax-storage-modifier-import: #24292e;
+  --syntax-markup-heading: #005cc5;
+  --syntax-markup-list: #735c0f;
+  --syntax-markup-italic: #24292e;
+  --syntax-markup-bold: #24292e;
+  --syntax-markup-inserted: #22863a;
+  --syntax-markup-inserted-background: #f0fff4;
+  --syntax-markup-deleted: #b31d28;
+  --syntax-markup-deleted-background: #ffeef0;
+}
+
+html[data-theme="light"] {
+  --theme-background-b: color-mix(in srgb, var(--theme-foreground) 4%, var(--theme-background-a));
+  --theme-background: var(--theme-background-a);
+  --theme-background-alt: var(--theme-background-b);
+  --theme-foreground-alt: color-mix(in srgb, var(--theme-foreground) 90%, var(--theme-background-a));
+  --theme-foreground-muted: color-mix(in srgb, var(--theme-foreground) 60%, var(--theme-background-a));
+  --theme-foreground-faint: color-mix(in srgb, var(--theme-foreground) 50%, var(--theme-background-a));
+  --theme-foreground-fainter: color-mix(in srgb, var(--theme-foreground) 30%, var(--theme-background-a));
+  --theme-foreground-faintest: color-mix(in srgb, var(--theme-foreground) 14%, var(--theme-background-a));
+  color-scheme: light;
+}
+
+html[data-theme="light"] {
+  --theme-foreground: #1b1e23;
+  --theme-foreground-focus: #3b5fc0;
+  --theme-background-a: #ffffff;
+}
+
+html[data-theme="dark"] {
+  --syntax-keyword: #ff7b72;
+  --syntax-entity: #d2a8ff;
+  --syntax-constant: #79c0ff;
+  --syntax-string: #a5d6ff;
+  --syntax-variable: #ffa657;
+  --syntax-comment: var(--theme-foreground-muted);
+  --syntax-entity-tag: #7ee787;
+  --syntax-storage-modifier-import: #c9d1d9;
+  --syntax-markup-heading: #1f6feb;
+  --syntax-markup-list: #f2cc60;
+  --syntax-markup-italic: #c9d1d9;
+  --syntax-markup-bold: #c9d1d9;
+  --syntax-markup-inserted: #aff5b4;
+  --syntax-markup-inserted-background: #033a16;
+  --syntax-markup-deleted: #ffdcd7;
+  --syntax-markup-deleted-background: #67060c;
+}
+
+html[data-theme="dark"] {
+  --theme-background-a: color-mix(in srgb, var(--theme-foreground) 4%, var(--theme-background-b));
+  --theme-background: var(--theme-background-a);
+  --theme-background-alt: var(--theme-background-b);
+  --theme-foreground-alt: color-mix(in srgb, var(--theme-foreground) 90%, var(--theme-background-b));
+  --theme-foreground-muted: color-mix(in srgb, var(--theme-foreground) 60%, var(--theme-background-b));
+  --theme-foreground-faint: color-mix(in srgb, var(--theme-foreground) 50%, var(--theme-background-b));
+  --theme-foreground-fainter: color-mix(in srgb, var(--theme-foreground) 30%, var(--theme-background-b));
+  --theme-foreground-faintest: color-mix(in srgb, var(--theme-foreground) 14%, var(--theme-background-b));
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] {
+  --theme-foreground: #dfdfd6;
+  --theme-foreground-focus: oklch(0.712564 0.257662 265.758);
+  --theme-background-b: #161616;
+}
+
+.reader-prefs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 1.25rem;
+  color: var(--theme-foreground-muted);
+}
+.reader-prefs div { display: flex; }
+.reader-prefs button {
+  min-height: 36px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--theme-foreground-fainter);
+  background: none;
+  color: inherit;
+  font: 15px var(--sans-serif);
+  cursor: pointer;
+}
+.reader-prefs button:first-child { border-radius: 6px 0 0 6px; }
+.reader-prefs button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.reader-prefs button[data-value="serif"] { font-family: var(--serif); }
+.reader-prefs button[aria-pressed="true"] {
+  background: var(--theme-foreground-faintest);
+  color: var(--theme-foreground);
+  font-weight: 600;
+}
+@media print { .reader-prefs { display: none; } }
+</style>
+<script>
+(() => {
+  const root = document.documentElement;
+  const read = (key) => { try { return localStorage.getItem("weblog-" + key); } catch { return null; } };
+  const write = (key, value) => { try { localStorage.setItem("weblog-" + key, value); } catch {} };
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const font = read("font");
+  const phone = window.matchMedia("(max-width: 640px)").matches;
+  root.dataset.font = font === "serif" || font === "sans" ? font : phone ? "sans" : "serif";
+  const theme = read("theme");
+  if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+
+  const current = {
+    font: () => root.dataset.font,
+    theme: () => root.dataset.theme || (systemDark.matches ? "dark" : "light")
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const main = document.querySelector("#observablehq-main");
+    if (!main) return;
+    const group = (pref, label, options) =>
+      '<div role="group" aria-label="' + label + '">' + options.map(([value, text]) =>
+        '<button type="button" data-pref="' + pref + '" data-value="' + value + '">' + text + '</button>').join("") + '</div>';
+    const bar = document.createElement("div");
+    bar.className = "reader-prefs";
+    bar.innerHTML = group("font", "Text font", [["serif", "Serif"], ["sans", "Sans"]])
+      + group("theme", "Color theme", [["light", "Light"], ["dark", "Dark"]]);
+    const sync = () => {
+      for (const b of bar.querySelectorAll("button")) {
+        b.setAttribute("aria-pressed", String(b.dataset.value === current[b.dataset.pref]()));
+      }
+    };
+    bar.addEventListener("click", (event) => {
+      const b = event.target.closest("button[data-pref]");
+      if (!b) return;
+      root.dataset[b.dataset.pref] = b.dataset.value;
+      write(b.dataset.pref, b.dataset.value);
+      sync();
+    });
+    systemDark.addEventListener("change", sync);
+    sync();
+    main.prepend(bar);
+  });
+})();
+</script>
+<script type="module">
+
+import {define} from "./_observablehq/client.ac93d6e6.js";
+
+define({id: "903ec920", outputs: ["combinations","binomialPMF","findCriticalValue","calculatePValue","formatP","colorOrdinary","colorExtreme","coinColors"], body: () => {
+// Helper functions for binomial calculations
+function combinations(n, k) {
+  if (k < 0 || k > n) return 0;
+  if (k === 0 || k === n) return 1;
+  if (k > n / 2) k = n - k;
+  let res = 1;
+  for (let i = 1; i <= k; i++) res = res * (n - i + 1) / i;
+  return res;
+}
+
+function binomialPMF(k, n, p) {
+  if (k < 0 || k > n) return 0;
+  if (p <= 0) return k === 0 ? 1 : 0;
+  if (p >= 1) return k === n ? 1 : 0;
+  if (n <= 500) return combinations(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+  // Large n: combinations() overflows and 0.5^n underflows, so work with logarithms.
+  let logC = 0;
+  const m = Math.min(k, n - k);
+  for (let i = 1; i <= m; i++) logC += Math.log(n - i + 1) - Math.log(i);
+  return Math.exp(logC + k * Math.log(p) + (n - k) * Math.log(1 - p));
+}
+
+// Smallest number of Heads whose two-tailed p-value is at most alpha.
+// Returns n + 1 when even "all Heads" is not extreme enough.
+function findCriticalValue(n, p, alpha) {
+  const upperTailAlpha = alpha / 2;
+  let probSum = 0;
+  for (let k = n; k >= 0; k--) {
+    probSum += binomialPMF(k, n, p);
+    if (probSum > upperTailAlpha) {
+      return k + 1;
+    }
+  }
+  return n + 1; // Fallback
+}
+
+// Two-tailed p-value for k Heads in n tosses of a fair coin.
+function calculatePValue(n, k) {
+  if (k < 0 || k > n) return 0;
+
+  // For p=0.5, the distribution is symmetric around n/2
+  const expected = n / 2;
+  const distance = Math.abs(k - expected);
+
+  // High side extreme: k >= expected + distance
+  // Low side extreme: k <= expected - distance
+  const kHigh = Math.ceil(expected + distance);
+
+  let probHigh = 0;
+  for (let i = kHigh; i <= n; i++) {
+    probHigh += binomialPMF(i, n, 0.5);
+  }
+
+  // Two-tailed p-value is 2 * probHigh (due to symmetry)
+  // Cap at 1.0 (e.g. if k is exactly n/2, probHigh is > 0.5)
+  return Math.min(1, 2 * probHigh);
+}
+
+// "0.34" for ordinary values, "0.00008" for tiny ones.
+function formatP(p) {
+  if (p >= 0.1) return p.toFixed(2);
+  if (p >= 0.001) return p.toFixed(3);
+  if (p >= 1e-6) return p.toPrecision(1);
+  return "less than 0.000001";
+}
+
+// Shared colours for the charts: ordinary outcomes vs. outcomes "at least as extreme".
+const colorOrdinary = "steelblue";
+const colorExtreme = "#e8743b";
+
+// 3D coins: mid-tone faces with a darker rim and a high-contrast letter,
+// so they read on both the light and the dark page background.
+const coinColors = {
+  heads: {face: "#f0b400", rim: "#a87400", text: "#3b2a00"},
+  tails: {face: "#6b7280", rim: "#3f4651", text: "#ffffff"},
+  edge: "#4a4f5a"
+};
+return {combinations,binomialPMF,findCriticalValue,calculatePValue,formatP,colorOrdinary,colorExtreme,coinColors};
+}});
+
+define({id: "543ad359", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "1acba3d1", inputs: ["Inputs","Generators"], outputs: ["n_summary_input","n_summary"], body: (Inputs,Generators) => {
+const n_summary_input = Inputs.number([1, 1000], {value: 10, label: "Tosses"});
+const n_summary = Generators.input(n_summary_input);
+return {n_summary_input,n_summary};
+}});
+
+define({id: "543ad359-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "092e3ae4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`n`
+))
+}});
+
+define({id: "643c39c0", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`k`
+))
+}});
+
+define({id: "17eba3ee", inputs: ["tex","display","html"], outputs: ["texPart","texPartBlock"], body: (tex,display,html) => {
+const texPart = tex.options({trust: true, strict: false});
+const texPartBlock = tex.options({trust: true, strict: false, displayMode: true});
+display(html`<div class="pv-formula">
+  <div class="pv-math">${texPartBlock`p\text{-value} = \htmlClass{pv-both}{2} \times \htmlClass{pv-sum}{\sum_{i=k}^{n}} \, \htmlClass{pv-ways}{\binom{n}{i}} \times \htmlClass{pv-seq}{0.5^{\,n}}`}</div>
+  <dl>
+    <dt>${texPart`\htmlClass{pv-both}{2}`}</dt>
+    <dd><b>Both ends count.</b> Too many Tails is as suspicious as too many Heads, so we count one end and double it.</dd>
+    <dt>${texPart`\htmlClass{pv-sum}{\textstyle\sum_{i=k}^{n}}`}</dt>
+    <dd><b>Add up</b> your result and everything more extreme: ${tex`k`} Heads, ${tex`k+1`} Heads, and so on up to ${tex`n`} Heads.</dd>
+    <dt>${texPart`\htmlClass{pv-ways}{\tbinom{n}{i}}`}</dt>
+    <dd><b>The number of ways</b> to get exactly ${tex`i`} Heads in ${tex`n`} tosses.</dd>
+    <dt>${texPart`\htmlClass{pv-seq}{0.5^{\,n}}`}</dt>
+    <dd><b>The chance of each one of those ways</b>: every toss of a fair coin has a chance of ${tex`0.5`}, and there are ${tex`n`} tosses.</dd>
+  </dl>
+  <p class="pv-example-label">With ${tex`7`} Heads in ${tex`10`} tosses the ${tex`p`}-value is ${tex`0.34`}:</p>
+  <div class="pv-math">${texPartBlock`\htmlClass{pv-both}{2} \times \htmlClass{pv-sum}{\big( \htmlClass{pv-ways}{120} + \htmlClass{pv-ways}{45} + \htmlClass{pv-ways}{10} + \htmlClass{pv-ways}{1} \big)} \times \htmlClass{pv-seq}{0.5^{10}}`}</div>
+  <p class="pv-note">The formula is written for more Heads than Tails. With more Tails, count the Tails instead. <a href="#the-math-behind-the-calculators">The math section</a> builds it step by step.</p>
+</div>`);
+return {texPart,texPartBlock};
+}});
+
+define({id: "b3b9eb53", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p \le 0.05`
+))
+}});
+
+define({id: "154d07f2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p > 0.05`
+))
+}});
+
+define({id: "8f8ab60c", inputs: ["display","n_summary_input"], body: (display,n_summary_input) => {
+display(n_summary_input);
+}});
+
+define({id: "433a9960", inputs: ["findCriticalValue","n_summary","display","html","tex","formatP","calculatePValue"], outputs: ["criticalSummary"], body: (findCriticalValue,n_summary,display,html,tex,formatP,calculatePValue) => {
+const criticalSummary = findCriticalValue(n_summary, 0.5, 0.05);
+display(criticalSummary > n_summary
+  ? html`<p>With <b>${n_summary}</b> tosses you can never tell: even <b>${n_summary}</b> Heads out of ${n_summary} happens to a fair coin too often (${tex`p`} = ${formatP(calculatePValue(n_summary, n_summary))}). You need more tosses.</p>`
+  : html`<p>With <b>${n_summary}</b> tosses, you need at least <b>${criticalSummary}</b> Heads (or at least ${criticalSummary} Tails). A fair coin gives a result that far from 50/50 at most 5% of the time.</p>`);
+return {criticalSummary};
+}});
+
+define({id: "543ad359-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "2cc7be05", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{Heads}) = \Pr(\text{Tails}) = \frac{\text{Number of favorable outcomes}}{\text{Number of possible outcomes}} = \frac{1}{2} = 0.5`
+))
+}});
+
+define({id: "092e3ae4-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`n`
+))
+}});
+
+define({id: "092e3ae4-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`n`
+))
+}});
+
+define({id: "3e3a66a5", inputs: ["Inputs","Generators","view"], outputs: ["rollsInput","rolls"], body: (Inputs,Generators,view) => {
+const rollsInput = Inputs.range([10, 1000], {value: 100, step: 10, label: "Number of Tosses (n)"});
+const rolls = Generators.input(rollsInput);
+view(rollsInput);
+return {rollsInput,rolls};
+}});
+
+define({id: "9ed32162", inputs: ["rolls","d3"], outputs: ["data","counts","flatCounts"], body: (rolls,d3) => {
+// Simulate the tosses (0 = Tails, 1 = Heads)
+const data = Array.from({length: rolls}, () => Math.random() < 0.5 ? "Heads" : "Tails");
+
+// Count occurrences
+const counts = d3.rollup(data, v => v.length, d => d);
+const flatCounts = Array.from(counts, ([face, count]) => ({face, count}));
+return {data,counts,flatCounts};
+}});
+
+define({id: "092e3ae4-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`n`
+))
+}});
+
+define({id: "f6a099fa", inputs: ["html","display","rolls","coinColors","data","invalidation"], outputs: ["THREE","container","width","height","scene","camera","renderer","ambientLight","directionalLight","colsAdjust","adaptiveZ","coinGeometry","createCoinFace","headsTexture","tailsTexture","goldMaterial","silverMaterial","edgeMaterial","coinMaterials","coins","maxAnimate","spacing","cols","offset","frame","animate"], body: async (html,display,rolls,coinColors,data,invalidation) => {
+const THREE = await import("https://esm.sh/three@0.160.0");
+
+const container = html`<div style="width: 100%; height: 300px; background: var(--theme-background); border-radius: 8px; overflow: hidden; position: relative;"></div>`;
+display(container);
+
+const width = container.clientWidth || 640;
+const height = 300;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(width, height);
+renderer.setPixelRatio(window.devicePixelRatio);
+container.appendChild(renderer.domElement);
+
+// Intensities are in three.js physical units: together they light a flat coin at about full colour.
+const ambientLight = new THREE.AmbientLight(0xffffff, 1.4);
+scene.add(ambientLight);
+const directionalLight = new THREE.DirectionalLight(0xffffff, 2.4);
+directionalLight.position.set(5, 10, 7.5);
+scene.add(directionalLight);
+
+// Adaptive camera position based on number of tosses
+const colsAdjust = Math.ceil(Math.sqrt(rolls));
+const adaptiveZ = Math.max(15, colsAdjust * 2.5);
+camera.position.z = adaptiveZ;
+camera.position.y = adaptiveZ * 0.7;
+camera.lookAt(0, 0, 0);
+
+const coinGeometry = new THREE.CylinderGeometry(1, 1, 0.2, 32);
+
+// `turn` rotates the letter so that it stands upright for the camera once the coin has landed.
+function createCoinFace(text, {face, rim, text: textColor}, turn) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = rim;
+  ctx.fillRect(0, 0, 128, 128);
+  ctx.beginPath();
+  ctx.arc(64, 64, 54, 0, 2 * Math.PI);
+  ctx.fillStyle = face;
+  ctx.fill();
+  ctx.fillStyle = textColor;
+  ctx.font = "bold 76px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.translate(64, 64);
+  ctx.rotate(turn);
+  ctx.fillText(text, 0, 4);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+const headsTexture = createCoinFace("H", coinColors.heads, Math.PI / 2);
+const tailsTexture = createCoinFace("T", coinColors.tails, Math.PI / 2);
+
+// Low metalness: without an environment map a metallic surface has nothing to reflect and renders almost black.
+const goldMaterial = new THREE.MeshStandardMaterial({
+  map: headsTexture,
+  metalness: 0.1,
+  roughness: 0.55
+});
+const silverMaterial = new THREE.MeshStandardMaterial({
+  map: tailsTexture,
+  metalness: 0.1,
+  roughness: 0.55
+});
+const edgeMaterial = new THREE.MeshStandardMaterial({
+  color: coinColors.edge,
+  metalness: 0.1,
+  roughness: 0.55
+});
+
+const coinMaterials = [edgeMaterial, goldMaterial, silverMaterial];
+
+
+const coins = [];
+const maxAnimate = rolls; // Animate all coins as requested
+
+// Grid parameters for non-overlapping landing spots
+const spacing = 2.5;
+
+const cols = Math.ceil(Math.sqrt(maxAnimate));
+const offset = ((cols - 1) * spacing) / 2;
+
+for (let i = 0; i < maxAnimate; i++) {
+  const isHeads = data[i] === "Heads";
+  const coin = new THREE.Mesh(coinGeometry, coinMaterials);
+  
+  // Grid position (row, col) with jitter
+  const gridX = (i % cols) * spacing - offset;
+  const gridZ = Math.floor(i / cols) * spacing - offset;
+  const jitterX = (Math.random() - 0.5) * 1;
+  const jitterZ = (Math.random() - 0.5) * 1;
+  
+  const targetX = gridX + jitterX;
+  const targetZ = gridZ + jitterZ;
+
+  // Start positions (high above target)
+  coin.position.set(targetX, 15 + Math.random() * 20, targetZ);
+
+  coin.rotation.set(
+    Math.random() * Math.PI,
+    Math.random() * Math.PI,
+    Math.random() * Math.PI
+  );
+
+  const velocity = -0.1 - Math.random() * 0.1;
+  const rotationSpeed = {
+    x: (Math.random() - 0.5) * 0.2,
+    y: (Math.random() - 0.5) * 0.2,
+    z: (Math.random() - 0.5) * 0.2
+  };
+  
+  scene.add(coin);
+  coins.push({
+    mesh: coin,
+    vel: velocity,
+    rot: rotationSpeed,
+    landingY: 0.1, // Half of cylinder height (0.2)
+    landed: false,
+    targetRotX: isHeads ? 0 : Math.PI,
+    targetRotZ: 0 // Keep H/T upright
+  });
+}
+
+let frame = 0;
+function animate() {
+  frame++;
+  let allLanded = true;
+  coins.forEach(c => {
+    if (!c.landed) {
+      c.mesh.position.y += c.vel;
+      c.mesh.rotation.x += c.rot.x;
+      c.mesh.rotation.y += c.rot.y;
+      c.mesh.rotation.z += c.rot.z;
+      
+      if (c.mesh.position.y <= c.landingY) {
+        c.mesh.position.y = c.landingY;
+        c.mesh.rotation.set(c.targetRotX, 0, c.targetRotZ); // Flat and upright
+        c.landed = true;
+      } else {
+        allLanded = false;
+      }
+    }
+  });
+
+  renderer.render(scene, camera);
+  if (!allLanded && frame < 1000) {
+    requestAnimationFrame(animate);
+  }
+}
+
+animate();
+
+invalidation.then(() => {
+  renderer.dispose();
+  scene.clear();
+});
+
+return {THREE,container,width,height,scene,camera,renderer,ambientLight,directionalLight,colsAdjust,adaptiveZ,coinGeometry,createCoinFace,headsTexture,tailsTexture,goldMaterial,silverMaterial,edgeMaterial,coinMaterials,coins,maxAnimate,spacing,cols,offset,frame,animate};
+}});
+
+define({id: "e0a06c4b", inputs: ["Plot","flatCounts","rolls","display"], body: async (Plot,flatCounts,rolls,display) => {
+display(await(
+Plot.plot({
+y: {
+  grid: true, 
+  label: "Count"},
+x: {
+  domain: ["Heads", "Tails"],
+  label: "Outcome"},
+marks: [
+  Plot.barY(flatCounts, {x: "face", y: "count", fill: "steelblue"}),
+  Plot.ruleY([rolls / 2], {stroke: "red", strokeDasharray: "4", strokeWidth: 2, title: "Expected (Fair)"})]})
+))
+}});
+
+define({id: "b69057fc", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`n \cdot \Pr(\text{Heads}) = n \cdot \frac{1}{2} = \frac{n}{2}`
+))
+}});
+
+define({id: "092e3ae4-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`n`
+))
+}});
+
+define({id: "ca516507", inputs: ["coinColors"], outputs: ["THREE_SIM","createSimIcon","headTex","tailTex","edgeMatSetup","headMatSetup","tailMatSetup","simCoinGeo","runCoinSim"], body: async (coinColors) => {
+const THREE_SIM = await import("https://esm.sh/three@0.160.0");
+
+function createSimIcon(text, {face, rim, text: textColor}, turn) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 128; canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = rim;
+  ctx.fillRect(0, 0, 128, 128);
+  ctx.beginPath();
+  ctx.arc(64, 64, 54, 0, 2 * Math.PI);
+  ctx.fillStyle = face;
+  ctx.fill();
+  ctx.fillStyle = textColor;
+  ctx.font = "bold 76px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.translate(64, 64);
+  ctx.rotate(turn);
+  ctx.fillText(text, 0, 4);
+  const texture = new THREE_SIM.CanvasTexture(canvas);
+  texture.colorSpace = THREE_SIM.SRGBColorSpace;
+  return texture;
+}
+
+const headTex = createSimIcon("H", coinColors.heads, Math.PI / 2);
+const tailTex = createSimIcon("T", coinColors.tails, Math.PI / 2);
+const edgeMatSetup = new THREE_SIM.MeshStandardMaterial({color: coinColors.edge, metalness: 0.1, roughness: 0.55});
+const headMatSetup = new THREE_SIM.MeshStandardMaterial({map: headTex, metalness: 0.1, roughness: 0.55});
+const tailMatSetup = new THREE_SIM.MeshStandardMaterial({map: tailTex, metalness: 0.1, roughness: 0.55});
+const simCoinGeo = new THREE_SIM.CylinderGeometry(1, 1, 0.2, 32);
+
+function runCoinSim(container, data, invalidation) {
+  const width = container.clientWidth || 640;
+  const height = 250;
+  
+  const scene = new THREE_SIM.Scene();
+  const camera = new THREE_SIM.PerspectiveCamera(45, width/height, 0.1, 1000);
+  const renderer = new THREE_SIM.WebGLRenderer({antialias: true, alpha: true});
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(window.devicePixelRatio);
+  container.appendChild(renderer.domElement);
+
+  const light = new THREE_SIM.DirectionalLight(0xffffff, 2.4);
+  light.position.set(5, 10, 7.5);
+  scene.add(light);
+  scene.add(new THREE_SIM.AmbientLight(0xffffff, 1.4));
+
+  const coins = [];
+  const spacing = 2.5;
+
+  data.forEach((face, i) => {
+    // Materials: [side, top, bottom] -> [edge, head, tail]
+    // Note: CylinderGeometry faces are Side, Top, Bottom. 
+    // We map: 0:Edge, 1:Top(Head), 2:Bottom(Tail)
+    const coin = new THREE_SIM.Mesh(simCoinGeo, [edgeMatSetup, headMatSetup, tailMatSetup]);
+    
+    const x = i * spacing;
+    coin.position.set(x, 15, 0); 
+    coin.visible = false;
+    
+    // If Head: Top up (RotX=0). If Tail: Bottom up (RotX=PI)
+    const targetRotX = face === "Heads" ? 0 : Math.PI;
+    
+    coins.push({
+      mesh: coin,
+      targetY: 0.1,
+      finalX: x,
+      targetRotX: targetRotX,
+      state: 'waiting',  // waiting, falling, landed
+      rotVel: {
+         x: Math.random() * 0.2,
+         z: Math.random() * 0.2
+      }
+    });
+    scene.add(coin);
+  });
+
+  camera.position.set(0, 5, 12);
+  camera.lookAt(0, 0, 0);
+
+  let activeIndex = 0;
+  let isRunning = true;
+  let lastTime = 0;
+  let nextDrop = 0;
+
+  function animate(time) {
+    if (!isRunning) return;
+    
+    // Drop logic
+    if (activeIndex < coins.length && time > nextDrop) {
+       coins[activeIndex].state = 'falling';
+       coins[activeIndex].mesh.visible = true;
+       activeIndex++;
+       nextDrop = time + 300; // Drop every 300ms
+    }
+
+    // Update particles
+    let moving = false;
+    coins.forEach(c => {
+       if (c.state === 'falling') {
+         moving = true;
+         c.mesh.position.y -= 0.5;
+         c.mesh.rotation.x += c.rotVel.x;
+         c.mesh.rotation.z += c.rotVel.z;
+         
+         if (c.mesh.position.y <= c.targetY) {
+           c.mesh.position.y = c.targetY;
+           c.state = 'landed';
+           c.mesh.rotation.set(c.targetRotX, 0, 0);
+         }
+       }
+    });
+
+    // Camera follow
+    // Follow the coin that is currently falling or just landed
+    const targetIndex = Math.max(0, activeIndex - 1);
+    const targetX = targetIndex * spacing;
+    
+    // Smooth pan
+    const idealX = targetX;
+    camera.position.x += (idealX - camera.position.x) * 0.05;
+    
+    // Ensure we are looking at the line
+    camera.lookAt(camera.position.x, 0, 0);
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+
+  invalidation.then(() => {
+    isRunning = false;
+    renderer.dispose();
+    scene.clear();
+  });
+}
+return {THREE_SIM,createSimIcon,headTex,tailTex,edgeMatSetup,headMatSetup,tailMatSetup,simCoinGeo,runCoinSim};
+}});
+
+define({id: "1a77c0c8", inputs: ["Inputs","Generators","view"], outputs: ["coinA_input","coinA_n"], body: (Inputs,Generators,view) => {
+const coinA_input = Inputs.range([1, 100], {value: 10, step: 1, label: "Tosses (Coin A)"});
+const coinA_n = Generators.input(coinA_input);
+view(coinA_input);
+return {coinA_input,coinA_n};
+}});
+
+define({id: "46d82457", inputs: ["coinA_n","html","display","runCoinSim","invalidation"], outputs: ["dataA","containerA"], body: (coinA_n,html,display,runCoinSim,invalidation) => {
+const dataA = Array.from({length: coinA_n}, () => Math.random() < 0.2 ? "Heads" : "Tails"); // Rigged Tails
+const containerA = html`<div style="width: 100%; height: 250px; background: var(--theme-background); border-radius: 8px; overflow: hidden;"></div>`;
+display(containerA);
+runCoinSim(containerA, dataA, invalidation);
+return {dataA,containerA};
+}});
+
+define({id: "df76f6d2", inputs: ["dataA","display","Plot","coinA_n"], outputs: ["headsA","tailsA","flatCountsA"], body: (dataA,display,Plot,coinA_n) => {
+const headsA = dataA.filter(d => d === "Heads").length;
+const tailsA = dataA.filter(d => d === "Tails").length;
+const flatCountsA = [{face: "Heads", count: headsA}, {face: "Tails", count: tailsA}];
+
+display(Plot.plot({
+  y: {grid: true, label: "Count"},
+  x: {domain: ["Heads", "Tails"], label: "Outcome"},
+  marks: [
+    Plot.barY(flatCountsA, {x: "face", y: "count", fill: "steelblue"}),
+    Plot.ruleY([coinA_n / 2], {stroke: "red", strokeDasharray: "4", strokeWidth: 2, title: "Expected (Fair)"})
+  ]
+}));
+return {headsA,tailsA,flatCountsA};
+}});
+
+define({id: "3b391941", inputs: ["Inputs","Generators","view"], outputs: ["coinB_input","coinB_n"], body: (Inputs,Generators,view) => {
+const coinB_input = Inputs.range([1, 100], {value: 10, step: 1, label: "Tosses (Coin B)"});
+const coinB_n = Generators.input(coinB_input);
+view(coinB_input);
+return {coinB_input,coinB_n};
+}});
+
+define({id: "c3f09a61", inputs: ["coinB_n","html","display","runCoinSim","invalidation"], outputs: ["dataB","containerB"], body: (coinB_n,html,display,runCoinSim,invalidation) => {
+const dataB = Array.from({length: coinB_n}, () => Math.random() < 0.5 ? "Heads" : "Tails"); // Fair
+const containerB = html`<div style="width: 100%; height: 250px; background: var(--theme-background); border-radius: 8px; overflow: hidden;"></div>`;
+display(containerB);
+runCoinSim(containerB, dataB, invalidation);
+return {dataB,containerB};
+}});
+
+define({id: "6c1df0ac", inputs: ["dataB","display","Plot","coinB_n"], outputs: ["headsB","tailsB","flatCountsB"], body: (dataB,display,Plot,coinB_n) => {
+const headsB = dataB.filter(d => d === "Heads").length;
+const tailsB = dataB.filter(d => d === "Tails").length;
+const flatCountsB = [{face: "Heads", count: headsB}, {face: "Tails", count: tailsB}];
+
+display(Plot.plot({
+  y: {grid: true, label: "Count"},
+  x: {domain: ["Heads", "Tails"], label: "Outcome"},
+  marks: [
+    Plot.barY(flatCountsB, {x: "face", y: "count", fill: "steelblue"}),
+    Plot.ruleY([coinB_n / 2], {stroke: "red", strokeDasharray: "4", strokeWidth: 2, title: "Expected (Fair)"})
+  ]
+}));
+return {headsB,tailsB,flatCountsB};
+}});
+
+define({id: "21206889", inputs: ["Inputs","Generators","view"], outputs: ["coinC_input","coinC_n"], body: (Inputs,Generators,view) => {
+const coinC_input = Inputs.range([1, 100], {value: 10, step: 1, label: "Tosses (Coin C)"});
+const coinC_n = Generators.input(coinC_input);
+view(coinC_input);
+return {coinC_input,coinC_n};
+}});
+
+define({id: "3d0a0b43", inputs: ["coinC_n","html","display","runCoinSim","invalidation"], outputs: ["dataC","containerC"], body: (coinC_n,html,display,runCoinSim,invalidation) => {
+const dataC = Array.from({length: coinC_n}, () => Math.random() < 0.8 ? "Heads" : "Tails"); // Rigged Heads
+const containerC = html`<div style="width: 100%; height: 250px; background: var(--theme-background); border-radius: 8px; overflow: hidden;"></div>`;
+display(containerC);
+runCoinSim(containerC, dataC, invalidation);
+return {dataC,containerC};
+}});
+
+define({id: "168fa4db", inputs: ["dataC","display","Plot","coinC_n"], outputs: ["headsC","tailsC","flatCountsC"], body: (dataC,display,Plot,coinC_n) => {
+const headsC = dataC.filter(d => d === "Heads").length;
+const tailsC = dataC.filter(d => d === "Tails").length;
+const flatCountsC = [{face: "Heads", count: headsC}, {face: "Tails", count: tailsC}];
+
+display(Plot.plot({
+  y: {grid: true, label: "Count"},
+  x: {domain: ["Heads", "Tails"], label: "Outcome"},
+  marks: [
+    Plot.barY(flatCountsC, {x: "face", y: "count", fill: "steelblue"}),
+    Plot.ruleY([coinC_n / 2], {stroke: "red", strokeDasharray: "4", strokeWidth: 2, title: "Expected (Fair)"})
+  ]
+}));
+return {headsC,tailsC,flatCountsC};
+}});
+
+define({id: "06ecc641", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "36e5365c", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`6`
+))
+}});
+
+define({id: "568ce894", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "06ecc641-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "568ce894-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "06ecc641-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "27e1788b", inputs: ["Inputs","Generators","view"], outputs: ["fairForm","fairValues"], body: (Inputs,Generators,view) => {
+const fairForm = Inputs.form({
+  n: Inputs.range([2, 100], {value: 10, step: 1, label: "Tosses per experiment (n)"}),
+  k: Inputs.range([0, 100], {value: 7, step: 1, label: "Heads we observed (k)"}),
+  reps: Inputs.range([100, 10000], {value: 1000, step: 100, label: "Experiments with a fair coin"})
+});
+const fairValues = Generators.input(fairForm);
+view(fairForm);
+return {fairForm,fairValues};
+}});
+
+define({id: "b60c5838", inputs: ["view","Inputs"], outputs: ["fairRerun"], body: (view,Inputs) => {
+const fairRerun = view(Inputs.button("Run the experiments again"));
+return {fairRerun};
+}});
+
+define({id: "5c75257d", inputs: ["fairRerun","fairValues","d3"], outputs: ["fairN","fairK","fairReps","fairDistance","fairTally","fairBars","fairExtremeCount","fairHigh","fairLow"], body: (fairRerun,fairValues,d3) => {
+fairRerun; // re-run this cell when the button is clicked
+const fairN = fairValues.n;
+const fairK = Math.min(fairValues.k, fairN);
+const fairReps = fairValues.reps;
+const fairDistance = Math.abs(fairK - fairN / 2);
+
+// Each experiment: toss a fair coin fairN times, count the Heads.
+const fairTally = new Array(fairN + 1).fill(0);
+for (let r = 0; r < fairReps; r++) {
+  let h = 0;
+  for (let t = 0; t < fairN; t++) if (Math.random() < 0.5) h++;
+  fairTally[h]++;
+}
+const fairBars = fairTally.map((count, heads) => ({
+  heads,
+  count,
+  extreme: Math.abs(heads - fairN / 2) >= fairDistance
+}));
+const fairExtremeCount = d3.sum(fairBars, d => d.extreme ? d.count : 0);
+const fairHigh = Math.ceil(fairN / 2 + fairDistance);
+const fairLow = Math.floor(fairN / 2 - fairDistance);
+return {fairN,fairK,fairReps,fairDistance,fairTally,fairBars,fairExtremeCount,fairHigh,fairLow};
+}});
+
+define({id: "3c9eaafe", inputs: ["display","Plot","fairN","d3","colorExtreme","colorOrdinary","fairBars","fairReps"], body: (display,Plot,fairN,d3,colorExtreme,colorOrdinary,fairBars,fairReps) => {
+display(Plot.plot({
+  height: 320,
+  marginTop: 30,
+  x: {
+    label: "Heads in one experiment",
+    ticks: fairN <= 20 ? d3.range(0, fairN + 1) : undefined,
+    tickFormat: "d"
+  },
+  y: {grid: true, label: "Experiments (simulated)"},
+  color: {
+    domain: ["At least as extreme as ours", "Closer to the middle"],
+    range: [colorExtreme, colorOrdinary],
+    legend: true
+  },
+  marks: [
+    Plot.rectY(fairBars, {
+      x1: d => d.heads - 0.5,
+      x2: d => d.heads + 0.5,
+      y: "count",
+      fill: d => d.extreme ? "At least as extreme as ours" : "Closer to the middle",
+      insetLeft: 1,
+      insetRight: 1,
+      title: d => `${d.heads} Heads: ${d.count} of ${fairReps} experiments`,
+      tip: true
+    }),
+    fairN <= 30
+      ? Plot.text(fairBars.filter(d => d.extreme && d.count > 0), {x: "heads", y: "count", text: "count", dy: -8})
+      : null,
+    Plot.ruleY([0])
+  ]
+}));
+}});
+
+define({id: "7f6622ea", inputs: ["display","html","fairReps","fairExtremeCount","fairK","fairDistance","fairHigh","fairLow"], body: (display,html,fairReps,fairExtremeCount,fairK,fairDistance,fairHigh,fairLow) => {
+display(html`<p>Out of <b>${fairReps}</b> experiments with a fair coin, <b>${fairExtremeCount}</b> (${(100 * fairExtremeCount / fairReps).toFixed(1)}%) ended at least as far from the middle as our <b>${fairK}</b> Heads${
+  fairDistance === 0
+    ? html`. Our result is right in the middle, so every experiment counts.`
+    : html`: that is <b>${fairHigh}</b> Heads or more, or <b>${fairLow}</b> Heads or fewer.`
+}</p>`);
+}});
+
+define({id: "543ad359-5", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-6", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-7", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "f6dbc172", mode: "inline", inputs: ["formatP","calculatePValue","fairN","fairK","display"], body: async (formatP,calculatePValue,fairN,fairK,display) => {
+display(await(
+formatP(calculatePValue(fairN, fairK))
+))
+}});
+
+define({id: "0bd07154", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`9`
+))
+}});
+
+define({id: "d4539afd", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`5`
+))
+}});
+
+define({id: "36e5365c-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`6`
+))
+}});
+
+define({id: "32922e39", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`70`
+))
+}});
+
+define({id: "84118eac", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`100`
+))
+}});
+
+define({id: "06ecc641-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "c5e2a9ca", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`3`
+))
+}});
+
+define({id: "568ce894-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "2ccee10a", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`H_0`
+))
+}});
+
+define({id: "543ad359-8", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "2ccee10a-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`H_0`
+))
+}});
+
+define({id: "00d37d2c", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\alpha`
+))
+}});
+
+define({id: "0a44ff1d", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`0.05`
+))
+}});
+
+define({id: "d4539afd-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`5`
+))
+}});
+
+define({id: "543ad359-9", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "00d37d2c-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\alpha`
+))
+}});
+
+define({id: "2ccee10a-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`H_0`
+))
+}});
+
+define({id: "2ccee10a-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`H_0`
+))
+}});
+
+define({id: "c43d4e9c", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\alpha = 0.05`
+))
+}});
+
+define({id: "35d5820b", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`1`
+))
+}});
+
+define({id: "d586fe81", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`20`
+))
+}});
+
+define({id: "018f763e", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`1 - \alpha = 95`
+))
+}});
+
+define({id: "543ad359-10", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-11", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "0bbd4da5", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p = 0.03`
+))
+}});
+
+define({id: "c5e2a9ca-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`3`
+))
+}});
+
+define({id: "c5e2a9ca-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`3`
+))
+}});
+
+define({id: "8ffc7a7c", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`1 - \alpha`
+))
+}});
+
+define({id: "6053d0de", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`95`
+))
+}});
+
+define({id: "c43d4e9c-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\alpha = 0.05`
+))
+}});
+
+define({id: "d4539afd-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`5`
+))
+}});
+
+define({id: "092e3ae4-5", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`n`
+))
+}});
+
+define({id: "05bb3926", inputs: ["Inputs","Generators","view"], outputs: ["form","values"], body: (Inputs,Generators,view) => {
+const form = Inputs.form({
+  confidence: Inputs.range([50, 99.9], {value: 95, step: 0.1, label: "Confidence Level (%)"}),
+  n: Inputs.number([1, 10000], {value: 10, label: "Tosses (n)"})
+});
+const values = Generators.input(form);
+view(form);
+return {form,values};
+}});
+
+define({id: "4a623e32", inputs: ["values","findCriticalValue"], outputs: ["confidence","alpha","nCheck","pFair","criticalValue"], body: (values,findCriticalValue) => {
+const confidence = values.confidence;
+const alpha = (100 - confidence) / 100;
+const nCheck = values.n;
+const pFair = 0.5;
+
+const criticalValue = findCriticalValue(nCheck, pFair, alpha);
+return {confidence,alpha,nCheck,pFair,criticalValue};
+}});
+
+define({id: "b4403f5c", inputs: ["criticalValue","nCheck","html","confidence","formatP","calculatePValue","display","alpha"], outputs: ["tippingHtml"], body: (criticalValue,nCheck,html,confidence,formatP,calculatePValue,display,alpha) => {
+const tippingHtml = criticalValue > nCheck
+  ? html`<div style="display: flex; flex-direction: column; gap: 10px;">
+<p style="margin: 0;">
+For <b>${nCheck}</b> tosses, assuming a fair coin:
+</p>
+<p style="margin: 0;">
+No result can reach the <strong>${confidence}%</strong> confidence level.
+</p>
+<p style="margin: 0;">
+Even <b>${nCheck}</b> Heads out of ${nCheck} is something a fair coin does too often (p-value ${formatP(calculatePValue(nCheck, nCheck))}). You need more tosses.
+</p></div>`
+  : html`<div style="display: flex; flex-direction: column; gap: 10px;">
+<p style="margin: 0;">
+For <b>${nCheck}</b> tosses, assuming a fair coin:
+</p>
+<p style="margin: 0;">
+If you see <b>Heads</b> appear <strong>${criticalValue}</strong> times or more (or <b>Tails</b> ${criticalValue} times or more),
+</p>
+<p style="margin: 0;">
+We can say it is <b>rigged</b> at the <strong>${confidence}%</strong> confidence level.
+</p></div>`;
+
+display(html`
+<div class="card" style="padding: 20px; border-left: 5px solid var(--theme-foreground-muted, #ccc); display: flex; flex-direction: column; gap: 10px;">
+<h3 style="margin: 0; color: var(--theme-foreground-focus);">Verdict</h3>
+${tippingHtml}
+<div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--theme-foreground-faintest); font-size: 0.8em; color: var(--theme-foreground-muted);">
+Expected count for fair coin: ${(nCheck/2).toFixed(1)} <br/>
+(p-value threshold: ≤ ${alpha.toFixed(3)})
+</div>
+</div>
+`);
+return {tippingHtml};
+}});
+
+define({id: "33fc7206", inputs: ["display","criticalValue","nCheck","html","confidence"], body: (display,criticalValue,nCheck,html,confidence) => {
+display(criticalValue > nCheck
+  ? html`<p>With so few tosses there are not enough possible outcomes for any of them to be rare. Whatever you see, you fail to reject the <b>Null Hypothesis</b>.</p>`
+  : html`<p>If both the Heads count and the Tails count stay below ${criticalValue}, you cannot statistically claim the coin is rigged at the ${confidence}% confidence level. You fail to reject the <b>Null Hypothesis</b>.</p>`);
+}});
+
+define({id: "543ad359-12", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-13", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "5070cc5e", inputs: ["Inputs","Generators","view"], outputs: ["quickForm","quickValues"], body: (Inputs,Generators,view) => {
+const quickForm = Inputs.form({
+  nQuick: Inputs.number([1, 10000], {value: 10, label: "Total Tosses (n)"}),
+  kQuick: Inputs.number([0, 10000], {value: 7, label: "Observed Heads (k)"})
+});
+const quickValues = Generators.input(quickForm);
+view(quickForm);
+return {quickForm,quickValues};
+}});
+
+define({id: "435fa219", inputs: ["quickValues","calculatePValue"], outputs: ["n2","k2","pValueResult"], body: (quickValues,calculatePValue) => {
+const n2 = quickValues.nQuick;
+const k2 = quickValues.kQuick;
+
+const pValueResult = calculatePValue(n2, k2);
+return {n2,k2,pValueResult};
+}});
+
+define({id: "543ad359-14", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "bab43ce7", inputs: ["display","html","tex","k2","n2","pValueResult"], body: (display,html,tex,k2,n2,pValueResult) => {
+display(html`
+<div class="card" style="padding: 20px; border-left: 5px solid var(--theme-foreground-muted, #ccc); display: flex; flex-direction: column; gap: 10px;">
+<h3 style="margin: 0; color: var(--theme-foreground-focus);">${tex`p`}-Value Result</h3>
+
+<p style="margin: 0;">
+For <b>${k2}</b> heads in <b>${n2}</b> tosses:
+</p>
+<p style="margin: 0; font-size: 1.5em;">
+${tex`p`}-value = <strong>${pValueResult.toFixed(4)}</strong>
+</p>
+<p style="margin: 0;">
+Verdict: <b>${pValueResult <= 0.05 ? "Statistically Significant" : "Not Significant"}</b> (at ${tex`\alpha = 0.05`})
+</p>
+</div>
+`);
+}});
+
+define({id: "779fa1d5", inputs: ["headsA","coinA_n","headsB","coinB_n","headsC","coinC_n","calculatePValue","display","html","tex","formatP"], outputs: ["threeCoins"], body: (headsA,coinA_n,headsB,coinB_n,headsC,coinC_n,calculatePValue,display,html,tex,formatP) => {
+const threeCoins = [
+  {name: "Coin A", heads: headsA, n: coinA_n},
+  {name: "Coin B", heads: headsB, n: coinB_n},
+  {name: "Coin C", heads: headsC, n: coinC_n}
+].map(c => ({...c, p: calculatePValue(c.n, c.heads)}));
+
+display(html`<table style="max-width: 640px;">
+<thead><tr><th>Coin</th><th>Result</th><th>${tex`p`}-value</th><th>Verdict at ${tex`\alpha = 0.05`}</th></tr></thead>
+<tbody>
+${threeCoins.map(c => html`<tr>
+  <td>${c.name}</td>
+  <td>${c.heads} Heads in ${c.n} tosses</td>
+  <td>${formatP(c.p)}</td>
+  <td>${c.p <= 0.05 ? html`<b>Likely rigged</b>` : "Could be a fair coin"}</td>
+</tr>`)}
+</tbody>
+</table>`);
+return {threeCoins};
+}});
+
+define({id: "d586fe81-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`20`
+))
+}});
+
+define({id: "07c388ed", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`80`
+))
+}});
+
+define({id: "06ecc641-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "06ecc641-5", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "bcedb306", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`4`
+))
+}});
+
+define({id: "06ecc641-6", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "84118eac-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`100`
+))
+}});
+
+define({id: "00d37d2c-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\alpha`
+))
+}});
+
+define({id: "35d5820b-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`1`
+))
+}});
+
+define({id: "d586fe81-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`20`
+))
+}});
+
+define({id: "8b59f4c9", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`50`
+))
+}});
+
+define({id: "643c39c0-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`k`
+))
+}});
+
+define({id: "092e3ae4-6", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`n`
+))
+}});
+
+define({id: "643c39c0-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`k`
+))
+}});
+
+define({id: "092e3ae4-7", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`n`
+))
+}});
+
+define({id: "06ecc641-7", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "568ce894-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "32922e39-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`70`
+))
+}});
+
+define({id: "8b59f4c9-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`50`
+))
+}});
+
+define({id: "568ce894-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "06ecc641-8", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "543ad359-15", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "75cbb4c2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`0.34`
+))
+}});
+
+define({id: "84118eac-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`100`
+))
+}});
+
+define({id: "32922e39-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`70`
+))
+}});
+
+define({id: "32922e39-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`70`
+))
+}});
+
+define({id: "543ad359-16", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "846ed547", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`0.00008`
+))
+}});
+
+define({id: "a22e8238", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10{,}000`
+))
+}});
+
+define({id: "8c0f920e", inputs: ["Inputs","Generators","view"], outputs: ["drugForm","drugValues"], body: (Inputs,Generators,view) => {
+const drugForm = Inputs.form({
+  n: Inputs.range([10, 200], {value: 10, step: 1, label: "Patients in the trial"}),
+  rate: Inputs.range([50, 95], {value: 70, step: 1, label: "Recovery rate with the drug (%)"})
+});
+const drugValues = Generators.input(drugForm);
+view(drugForm);
+return {drugForm,drugValues};
+}});
+
+define({id: "08ce763c", inputs: ["view","Inputs"], outputs: ["drugRerun","drugTrialCounter"], body: (view,Inputs) => {
+const drugRerun = view(Inputs.button("Run another trial with the same settings"));
+// Counts the trials. It lives in its own cell, so it survives every re-run of the trial below.
+const drugTrialCounter = {count: 0};
+return {drugRerun,drugTrialCounter};
+}});
+
+define({id: "85172aa1", inputs: ["drugRerun","drugValues","drugTrialCounter","calculatePValue","findCriticalValue","binomialPMF"], outputs: ["drugN","drugRate","drugTrialNumber","drugPatients","drugRecovered","drugP","drugCritical","drugDetect"], body: (drugRerun,drugValues,drugTrialCounter,calculatePValue,findCriticalValue,binomialPMF) => {
+drugRerun; // re-run this cell when the button is clicked
+const drugN = drugValues.n;
+const drugRate = drugValues.rate / 100;
+const drugTrialNumber = ++drugTrialCounter.count;
+const drugPatients = Array.from({length: drugN}, () => Math.random() < drugRate);
+const drugRecovered = drugPatients.filter(d => d).length;
+const drugP = calculatePValue(drugN, drugRecovered);
+
+// How often does a trial of this size end up significant, given what the drug really does?
+const drugCritical = findCriticalValue(drugN, 0.5, 0.05);
+let drugDetect = 0;
+for (let i = 0; i <= drugN; i++) {
+  if (i >= drugCritical || i <= drugN - drugCritical) drugDetect += binomialPMF(i, drugN, drugRate);
+}
+return {drugN,drugRate,drugTrialNumber,drugPatients,drugRecovered,drugP,drugCritical,drugDetect};
+}});
+
+define({id: "8c571060", inputs: ["colorOrdinary","display","html","drugTrialNumber","drugN","drugPatients","drugRecovered","tex","formatP","drugP","drugValues","drugDetect"], outputs: ["dotStyle"], body: (colorOrdinary,display,html,drugTrialNumber,drugN,drugPatients,drugRecovered,tex,formatP,drugP,drugValues,drugDetect) => {
+const dotStyle = recovered => `display: inline-block; box-sizing: border-box; width: 14px; height: 14px; border-radius: 50%; border: 2px solid ${recovered ? colorOrdinary : "var(--theme-foreground-faint)"}; background: ${recovered ? colorOrdinary : "transparent"};`;
+
+display(html`
+<div class="card" style="padding: 20px; border-left: 5px solid var(--theme-foreground-muted, #ccc); display: flex; flex-direction: column; gap: 10px;">
+<h3 style="margin: 0; color: var(--theme-foreground-focus);">What the researcher sees</h3>
+<div style="font-size: 0.8em; color: var(--theme-foreground-muted);">Trial number ${drugTrialNumber}, with ${drugN} new patients.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; max-width: 560px;">
+${drugPatients.map(r => html`<span title="${r ? "Recovered" : "Did not recover"}" style="${dotStyle(r)}"></span>`)}
+</div>
+<div style="font-size: 0.8em; color: var(--theme-foreground-muted); display: flex; gap: 16px; align-items: center;">
+<span><span style="${dotStyle(true)} vertical-align: middle;"></span> recovered</span>
+<span><span style="${dotStyle(false)} vertical-align: middle;"></span> did not recover</span>
+</div>
+<p style="margin: 0;">
+<b>${drugRecovered}</b> of <b>${drugN}</b> patients recovered (${(100 * drugRecovered / drugN).toFixed(0)}%). Without any drug we would expect about ${(drugN / 2).toFixed(drugN % 2 ? 1 : 0)}.
+</p>
+<p style="margin: 0; font-size: 1.5em;">
+${tex`p`}-value = <strong>${formatP(drugP)}</strong>
+</p>
+<p style="margin: 0;">
+Verdict: <b>${drugP <= 0.05 ? "Statistically Significant" : "Not Significant"}</b> (at ${tex`\alpha = 0.05`}). ${drugP <= 0.05 ? "Luck alone rarely does this." : "This could easily be luck."}
+</p>
+<div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--theme-foreground-faintest); font-size: 0.8em; color: var(--theme-foreground-muted);">
+${drugValues.rate === 50
+  ? html`What the researcher cannot see: this drug does nothing. A trial with ${drugN} patients still calls it significant ${(100 * drugDetect).toFixed(1)}% of the time.`
+  : html`What the researcher cannot see: this drug really lifts recovery from 50% to ${drugValues.rate}%. A trial with ${drugN} patients notices that ${(100 * drugDetect).toFixed(0)}% of the time.`}
+</div>
+</div>
+`);
+return {dotStyle};
+}});
+
+define({id: "32922e39-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`70`
+))
+}});
+
+define({id: "06ecc641-9", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "84118eac-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`100`
+))
+}});
+
+define({id: "8b59f4c9-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`50`
+))
+}});
+
+define({id: "c43d4e9c-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\alpha = 0.05`
+))
+}});
+
+define({id: "18bbaa46", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`63`
+))
+}});
+
+define({id: "06ecc641-10", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "243d707d", inputs: ["drugDetect","display","html","drugN","drugValues"], outputs: ["drugPct","drugAtLeastOnce"], body: (drugDetect,display,html,drugN,drugValues) => {
+const drugPct = x => x > 0.995 ? "more than 99%" : `${(100 * x).toFixed(x < 0.1 ? 1 : 0)}%`;
+const drugAtLeastOnce = trials => 1 - Math.pow(1 - drugDetect, trials);
+
+display(html`<p>With the settings above (<b>${drugN}</b> patients, recovery rate <b>${drugValues.rate}%</b>), one trial comes out significant <b>${drugPct(drugDetect)}</b> of the time. Run <b>20</b> trials and the chance that at least one of them is significant is <b>${drugPct(drugAtLeastOnce(20))}</b>. Run <b>50</b> trials and it is <b>${drugPct(drugAtLeastOnce(50))}</b>.</p>`);
+return {drugPct,drugAtLeastOnce};
+}});
+
+define({id: "06ecc641-11", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "2d93dd61", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`2.1`
+))
+}});
+
+define({id: "8b59f4c9-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`50`
+))
+}});
+
+define({id: "72e2af0a", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`66`
+))
+}});
+
+define({id: "543ad359-17", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "35d5820b-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`1`
+))
+}});
+
+define({id: "d586fe81-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`20`
+))
+}});
+
+define({id: "543ad359-18", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-19", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-20", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-21", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "0a44ff1d-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`0.05`
+))
+}});
+
+define({id: "d586fe81-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`20`
+))
+}});
+
+define({id: "8b59f4c9-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`50`
+))
+}});
+
+define({id: "06ecc641-12", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "0bd07154-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`9`
+))
+}});
+
+define({id: "06ecc641-13", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "db10b635", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`0`
+))
+}});
+
+define({id: "35d5820b-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`1`
+))
+}});
+
+define({id: "18bbaa46-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`63`
+))
+}});
+
+define({id: "9f446d9d", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`90`
+))
+}});
+
+define({id: "84118eac-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`100`
+))
+}});
+
+define({id: "8b59f4c9-5", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`50`
+))
+}});
+
+define({id: "d5b88dac", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`5{,}100`
+))
+}});
+
+define({id: "a22e8238-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10{,}000`
+))
+}});
+
+define({id: "0d261bdc", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`51`
+))
+}});
+
+define({id: "8b59f4c9-6", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`50`
+))
+}});
+
+define({id: "543ad359-22", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "0a44ff1d-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`0.05`
+))
+}});
+
+define({id: "543ad359-23", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-24", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-25", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "06ecc641-14", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "568ce894-5", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "06ecc641-15", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "98b14948", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{Heads}) = \frac{\text{Number of favorable outcomes}}{\text{Total number of possible outcomes}} = \frac{1}{2}`
+))
+}});
+
+define({id: "543ad359-26", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "568ce894-6", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "2527c902", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10 \cdot \frac{1}{2} = 5`
+))
+}});
+
+define({id: "568ce894-7", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "543ad359-27", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "568ce894-8", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "568ce894-9", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "216ed460", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`8`
+))
+}});
+
+define({id: "0bd07154-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`9`
+))
+}});
+
+define({id: "06ecc641-16", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "568ce894-10", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "264b8ed6", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`2`
+))
+}});
+
+define({id: "d4539afd-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`5`
+))
+}});
+
+define({id: "264b8ed6-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`2`
+))
+}});
+
+define({id: "d4539afd-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`5`
+))
+}});
+
+define({id: "c5e2a9ca-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`3`
+))
+}});
+
+define({id: "264b8ed6-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`2`
+))
+}});
+
+define({id: "568ce894-11", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "25b67736", inputs: ["d3","combinations","display","Plot","colorExtreme","colorOrdinary"], outputs: ["waysBars"], body: (d3,combinations,display,Plot,colorExtreme,colorOrdinary) => {
+const waysBars = d3.range(0, 11).map(heads => ({
+  heads,
+  ways: combinations(10, heads),
+  extreme: Math.abs(heads - 5) >= 2
+}));
+
+display(Plot.plot({
+  height: 320,
+  marginTop: 30,
+  x: {label: "Heads in 10 tosses", ticks: d3.range(0, 11), tickFormat: "d"},
+  y: {grid: true, label: "Number of sequences (out of 1024)"},
+  color: {
+    domain: ["At least as extreme as 7 Heads", "Closer to the middle"],
+    range: [colorExtreme, colorOrdinary],
+    legend: true
+  },
+  marks: [
+    Plot.rectY(waysBars, {
+      x1: d => d.heads - 0.5,
+      x2: d => d.heads + 0.5,
+      y: "ways",
+      fill: d => d.extreme ? "At least as extreme as 7 Heads" : "Closer to the middle",
+      insetLeft: 1,
+      insetRight: 1,
+      title: d => `${d.heads} Heads: ${d.ways} of the 1024 possible sequences`,
+      tip: true
+    }),
+    Plot.text(waysBars, {x: "heads", y: "ways", text: "ways", dy: -8}),
+    Plot.ruleX([5], {stroke: "red", strokeDasharray: "4", strokeWidth: 2}),
+    Plot.ruleY([0])
+  ]
+}));
+return {waysBars};
+}});
+
+define({id: "06ecc641-17", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "264b8ed6-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`2`
+))
+}});
+
+define({id: "543ad359-28", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "568ce894-12", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "216ed460-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`8`
+))
+}});
+
+define({id: "0bd07154-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`9`
+))
+}});
+
+define({id: "06ecc641-18", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "c5e2a9ca-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`3`
+))
+}});
+
+define({id: "264b8ed6-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`2`
+))
+}});
+
+define({id: "35d5820b-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`1`
+))
+}});
+
+define({id: "db10b635-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`0`
+))
+}});
+
+define({id: "b1c8546d", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{Heads})=\Pr(\text{Tails})=0.5`
+))
+}});
+
+define({id: "568ce894-13", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "216ed460-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`8`
+))
+}});
+
+define({id: "0bd07154-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`9`
+))
+}});
+
+define({id: "06ecc641-19", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "568ce894-14", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "06ecc641-20", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "568ce894-15", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "06ecc641-21", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "4cd8e970", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{7 Heads}) = ?`
+))
+}});
+
+define({id: "0d60f648", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{7 Heads}) = \square \cdot \square`
+))
+}});
+
+define({id: "568ce894-16", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "06ecc641-22", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "568ce894-17", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "c5e2a9ca-5", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`3`
+))
+}});
+
+define({id: "25748673", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`0.5`
+))
+}});
+
+define({id: "d7867860", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`0.5^7 \times 0.5^3 = 0.5^{10}`
+))
+}});
+
+define({id: "0362c8b4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{7 Heads}) = \square \cdot 0.5^{10}`
+))
+}});
+
+define({id: "568ce894-18", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "06ecc641-23", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "568ce894-19", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "c5e2a9ca-6", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`3`
+))
+}});
+
+define({id: "28c0cd85", inputs: ["Inputs","Generators","view"], outputs: ["shuffleForm","shuffleValues"], body: (Inputs,Generators,view) => {
+const shuffleForm = Inputs.form({
+  heads: Inputs.range(
+    [1, 15], 
+    {
+      value: 7, 
+      step: 1, 
+      label: "Heads Count"
+    }),
+  tails: Inputs.range(
+    [1, 15], 
+    {
+      value: 3, 
+      step: 1, 
+      label: "Tails Count"
+    }),
+  shuffles: Inputs.range(
+    [1, 20], 
+    {
+      value: 5, 
+      step: 1, 
+      label: "Shuffles"
+    })
+});
+const shuffleValues = Generators.input(shuffleForm);
+view(shuffleForm);
+return {shuffleForm,shuffleValues};
+}});
+
+define({id: "0823d89e", inputs: ["shuffleValues","display","html","width"], outputs: ["heads","tails","shuffles","height","container","createCoinImg","gold","silver","imgH","imgT","coinSize","gap","totalCoins","w","totalW","startX","items","els"], body: (shuffleValues,display,html,width) => {
+const {heads, tails, shuffles} = shuffleValues;
+
+// Create container
+const height = 180;
+const container = display(html`<div style="height: ${height}px; width: 100%; position: relative; overflow: hidden; background: var(--theme-background-alt); border: 1px solid var(--theme-foreground-faintest); border-radius: 8px;"></div>`);
+
+// Graphics helpers
+const createCoinImg = (text, bg, fg) => {
+  const size = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2 - 2, 0, 2*Math.PI);
+  ctx.fillStyle = bg;
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#b0b0b0";
+  ctx.stroke();
+  ctx.fillStyle = fg;
+  ctx.font = "bold 36px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, size/2, size/2);
+  return canvas.toDataURL();
+};
+const gold = "#ffd700";
+const silver = "#888888";
+const imgH = createCoinImg("H", gold, silver);
+const imgT = createCoinImg("T", silver, gold);
+
+// Setup items
+const coinSize = 40;
+const gap = 10;
+const totalCoins = heads + tails;
+const w = width || container.clientWidth || 600; 
+const totalW = totalCoins * (coinSize + gap) - gap;
+const startX = Math.max(10, (w - totalW) / 2);
+
+let items = [];
+for(let i=0; i<heads; i++) items.push({type: "H", src: imgH});
+for(let i=0; i<tails; i++) items.push({type: "T", src: imgT});
+
+// Render initial DOM
+const els = items.map((item, i) => {
+  const el = document.createElement("img");
+  el.src = item.src;
+  el.style.position = "absolute";
+  el.style.width = coinSize + "px";
+  el.style.height = coinSize + "px";
+  el.style.top = (height - coinSize)/2 + "px";
+  el.style.left = (startX + i * (coinSize + gap)) + "px";
+  container.appendChild(el);
+  return {el, ...item, idx: i, currentLeft: (startX + i * (coinSize + gap))};
+});
+
+// Animation Loop
+(async () => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  await sleep(500);
+
+  for(let k=0; k<shuffles; k++) {
+    if(!container.isConnected) break; // Stop if removed
+    
+    // Pick two distinct indices
+    const idx1 = Math.floor(Math.random() * els.length);
+    let idx2 = Math.floor(Math.random() * els.length);
+    while(idx1 === idx2 && els.length > 1) {
+       idx2 = Math.floor(Math.random() * els.length);
+    }
+    
+    if(idx1 !== idx2) {
+      const iMin = Math.min(idx1, idx2);
+      const iMax = Math.max(idx1, idx2);
+      const el1 = els[iMin];
+      const el2 = els[iMax];
+      
+      const startL1 = el1.currentLeft;
+      const startL2 = el2.currentLeft;
+      const dist = startL2 - startL1;
+      
+      const duration = 600;
+      const startTime = performance.now();
+      
+      while(true) {
+        const now = performance.now();
+        let p = (now - startTime) / duration;
+        if(p > 1) p = 1;
+        
+        // Easing (easeInOutQuad)
+        const t = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;
+        
+        // Arc motion: el1 goes UP (negative Y), el2 goes DOWN (positive Y)
+        const arcH = 40;
+        const y1 = -Math.sin(t * Math.PI) * arcH;
+        const y2 = Math.sin(t * Math.PI) * arcH;
+        
+        const curL1 = startL1 + dist * t;
+        const curL2 = startL2 - dist * t;
+        
+        el1.el.style.left = curL1 + "px";
+        el1.el.style.transform = `translateY(${y1}px)`;
+        
+        el2.el.style.left = curL2 + "px";
+        el2.el.style.transform = `translateY(${y2}px)`;
+        
+        if(p === 1) break;
+        await new Promise(r => requestAnimationFrame(r));
+      }
+      
+      // Update logical state
+      el1.currentLeft = startL2;
+      el2.currentLeft = startL1;
+      
+      // Swap in array
+      els[iMin] = el2;
+      els[iMax] = el1;
+      
+      await sleep(200);
+    }
+  }
+})();
+return {heads,tails,shuffles,height,container,createCoinImg,gold,silver,imgH,imgT,coinSize,gap,totalCoins,w,totalW,startX,items,els};
+}});
+
+define({id: "568ce894-20", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "06ecc641-24", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "06ecc641-25", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "568ce894-21", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "f1169e94", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`C_n^k=\binom{n}{k} = \frac{n!}{k!(n-k)!}`
+))
+}});
+
+define({id: "643c39c0-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`k`
+))
+}});
+
+define({id: "092e3ae4-8", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`n`
+))
+}});
+
+define({id: "568ce894-22", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "06ecc641-26", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "500a7ac2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\binom{10}{7} = 120`
+))
+}});
+
+define({id: "568ce894-23", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "2c187b0a", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{7 Heads}) = \binom{10}{7} \times \left(\frac{1}{2}\right)^{10} = 120 \times (0.5)^{10} \approx 0.117`
+))
+}});
+
+define({id: "8bd492c7", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{8 Heads})`
+))
+}});
+
+define({id: "cb9d112a", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{9 Heads})`
+))
+}});
+
+define({id: "53e8debf", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{10 Heads})`
+))
+}});
+
+define({id: "e0c1f400", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`{0.5}^{8} \cdot {0.5}^{2} = {0.5}^{9} \cdot {0.5}^{1} = {0.5}^{10} \cdot {0.5}^{0} = {0.5}^{10}`
+))
+}});
+
+define({id: "af9d80fe", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{8 Heads}) = \square \times {0.5}^{10}`
+))
+}});
+
+define({id: "7594a7bd", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{9 Heads}) = \square \times {0.5}^{10}`
+))
+}});
+
+define({id: "7077e261", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{10 Heads}) = \square \times {0.5}^{10}`
+))
+}});
+
+define({id: "216ed460-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`8`
+))
+}});
+
+define({id: "06ecc641-27", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "e2d0aefe", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\binom{10}{8} = 45`
+))
+}});
+
+define({id: "0bd07154-5", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`9`
+))
+}});
+
+define({id: "06ecc641-28", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "c44b972e", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\binom{10}{9} = 10`
+))
+}});
+
+define({id: "06ecc641-29", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "06ecc641-30", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "6448ff77", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\binom{10}{10} = 1`
+))
+}});
+
+define({id: "568ce894-24", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "7fcddbf4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{at least 7 Heads}) = \\ \Pr(\text{7 Heads}) + \Pr(\text{8 Heads}) + \Pr(\text{9 Heads}) + \Pr(\text{10 Heads})`
+))
+}});
+
+define({id: "411d7cf9", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`= \binom{10}{7} \times (0.5)^{10} + \binom{10}{8} \times (0.5)^{10} + \binom{10}{9} \times (0.5)^{10} + \binom{10}{10} \times (0.5)^{10}`
+))
+}});
+
+define({id: "341335e1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`= (120 + 45 + 10 + 1) \times (0.5)^{10} = 176 \times (0.5)^{10}`
+))
+}});
+
+define({id: "02db6f7f", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{at least 7 Heads}) = 176 \times (0.5)^{10}`
+))
+}});
+
+define({id: "298f6ae1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{at most 3 Heads}) = \Pr(\text{at least 7 Heads})`
+))
+}});
+
+define({id: "687aa290", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{at most 3 Heads}) + \Pr(\text{at least 7 Heads}) = 2 \times 176 \times (0.5)^{10} = 0.34375`
+))
+}});
+
+define({id: "543ad359-29", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-30", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "29422e7f", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`34.4\%`
+))
+}});
+
+define({id: "16a60c8a", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`5\%`
+))
+}});
+
+define({id: "2ccee10a-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`H_0`
+))
+}});
+
+define({id: "06ecc641-31", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "34729470", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`34.4`
+))
+}});
+
+define({id: "00d37d2c-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\alpha`
+))
+}});
+
+define({id: "0a44ff1d-3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`0.05`
+))
+}});
+
+define({id: "d4539afd-5", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`5`
+))
+}});
+
+define({id: "543ad359-31", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "00d37d2c-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\alpha`
+))
+}});
+
+define({id: "543ad359-32", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "00d37d2c-5", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\alpha`
+))
+}});
+
+define({id: "543ad359-33", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-34", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "6d7cde4f", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{at least 7 Heads}) = 176 \times (0.5)^{10} \approx 0.1719`
+))
+}});
+
+define({id: "543ad359-35", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-36", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "10890db4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`k > \frac{n}{2}`
+))
+}});
+
+define({id: "543ad359-37", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "a70d36ab", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex.block`{p}\text{-value} = 2 \times \sum_{i=k}^{n} \binom{n}{i} 0.5^n`
+))
+}});
+
+define({id: "82e0ed16", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`i`
+))
+}});
+
+define({id: "82e0ed16-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`i`
+))
+}});
+
+define({id: "643c39c0-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`k`
+))
+}});
+
+define({id: "092e3ae4-9", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`n`
+))
+}});
+
+define({id: "05eef002", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{at least 7 Heads}) = \frac{\text{number of ways to get at least 7 Heads}}{\text{total number of possible outcomes}}`
+))
+}});
+
+define({id: "568ce894-25", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "216ed460-4", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`8`
+))
+}});
+
+define({id: "0bd07154-6", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`9`
+))
+}});
+
+define({id: "06ecc641-32", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "a6597fb3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\binom{10}{7} + \binom{10}{8} + \binom{10}{9} + \binom{10}{10}`
+))
+}});
+
+define({id: "06ecc641-33", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "db10b635-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`0`
+))
+}});
+
+define({id: "8730a784", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`1023`
+))
+}});
+
+define({id: "af086ce3", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`2^{10}`
+))
+}});
+
+define({id: "f3eea5fe", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`1024`
+))
+}});
+
+define({id: "da3ce402", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`352`
+))
+}});
+
+define({id: "f3eea5fe-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`1024`
+))
+}});
+
+define({id: "543ad359-38", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "f5b61053", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{at least 7 Heads}) = \frac{176}{1024} \approx 0.1719`
+))
+}});
+
+define({id: "0bc3f090", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{at most 3 Heads}) = \Pr(\text{at least 7 Heads}) = \frac{176}{1024} \approx 0.1719`
+))
+}});
+
+define({id: "f13b6260", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{at most 3 Heads}) + \Pr(\text{at least 7 Heads}) = \frac{176}{1024} + \frac{176}{1024} = \frac{352}{1024} \approx 0.3438`
+))
+}});
+
+define({id: "da3ce402-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`352`
+))
+}});
+
+define({id: "f3eea5fe-2", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`1024`
+))
+}});
+
+define({id: "543ad359-39", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "543ad359-40", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "568ce894-26", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`7`
+))
+}});
+
+define({id: "06ecc641-34", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`10`
+))
+}});
+
+define({id: "dc19c5fc", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`0.34375`
+))
+}});
+
+define({id: "10890db4-1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`k > \frac{n}{2}`
+))
+}});
+
+define({id: "e70f3b4c", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{Heads})>0.5`
+))
+}});
+
+define({id: "3fbefc71", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`P(K\geq k\mid H_0)`
+))
+}});
+
+define({id: "241762de", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`\Pr(\text{Heads})<0.5`
+))
+}});
+
+define({id: "baa2a6c1", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`P(K\leq k\mid H_0)`
+))
+}});
+
+define({id: "2ccee10a-5", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`H_0`
+))
+}});
+
+define({id: "cf546aab", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`K`
+))
+}});
+
+define({id: "ee387c1f", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`K\sim \mathrm{Binomial}(n,0.5)`
+))
+}});
+
+define({id: "543ad359-41", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`p`
+))
+}});
+
+define({id: "51734b05", mode: "inline", inputs: ["tex","display"], body: async (tex,display) => {
+display(await(
+tex`P(|K-n/2|\geq |k-n/2|\mid H_0)`
+))
+}});
+
+</script>
+</head>
+<body>
+<input id="observablehq-sidebar-toggle" type="checkbox" title="Toggle sidebar">
+<label id="observablehq-sidebar-backdrop" for="observablehq-sidebar-toggle"></label>
+<nav id="observablehq-sidebar">
+  <ol>
+    <label id="observablehq-sidebar-close" for="observablehq-sidebar-toggle"></label>
+    <li class="observablehq-link"><a href="./">Weblog (preview)</a></li>
+  </ol>
+  <ol>
+    <li class="observablehq-link observablehq-link-active"><a href="./understanding-the-p-value">Understanding the p-Value</a></li>
+    <li class="observablehq-link"><a href="./nodejs-unit-test-starter">Node.js Unit Test Starter</a></li>
+  </ol>
+</nav>
+<script>{const e=document.querySelector("#observablehq-sidebar"),o=document.querySelector("#observablehq-sidebar-toggle"),r=sessionStorage.getItem("observablehq-sidebar");r?o.checked=r==="true":o.indeterminate=!0;for(const t of document.querySelectorAll("#observablehq-sidebar summary")){const s=t.parentElement;switch(sessionStorage.getItem(`observablehq-sidebar:${t.textContent}`)){case"true":s.open=!0;break;case"false":s.classList.contains("observablehq-section-active")||(s.open=!1);break}}addEventListener("beforeunload",()=>sessionStorage.setItem("observablehq-sidebar-scrolly",`${e.scrollTop}`));const a=sessionStorage.getItem("observablehq-sidebar-scrolly");a!=null&&(e.style.cssText="overflow: hidden;",e.scrollTop=+a,e.style.cssText="");}</script>
+<div id="observablehq-center">
+<aside id="observablehq-toc" data-selector="h1:not(:first-of-type)[id], h2:first-child[id], :not(h1) + h2[id]">
+<nav>
+<div>Contents</div>
+<ol>
+<li class="observablehq-secondary-link"><a href="#summary-rule-of-thumb-tldr">Summary --- Rule of Thumb (TLDR)</a></li>
+<li class="observablehq-secondary-link"><a href="#why-do-we-care">Why Do We Care?</a></li>
+<li class="observablehq-secondary-link"><a href="#the-experiment">The Experiment</a></li>
+<li class="observablehq-secondary-link"><a href="#is-the-coin-rigged">Is the Coin Rigged?</a></li>
+<li class="observablehq-secondary-link"><a href="#from-coins-to-medicine">From Coins to Medicine</a></li>
+<li class="observablehq-secondary-link"><a href="#the-math-behind-the-calculators">The Math Behind the Calculators</a></li>
+<li class="observablehq-secondary-link"><a href="#computing-the-value-in-different-programming-languages">Computing the -Value in Different Programming Languages</a></li>
+<li class="observablehq-secondary-link"><a href="#further-reading">Further Reading</a></li>
+</ol>
+</nav>
+</aside>
+<main id="observablehq-main" class="observablehq">
+<div class="observablehq observablehq--block"><!--:903ec920:--></div>
+<h1 id="understanding-the-value" tabindex="-1"><a class="observablehq-header-anchor" href="#understanding-the-value">Understanding the <observablehq-loading></observablehq-loading><!--:543ad359:-->-Value</a></h1>
+<div class="observablehq observablehq--block"><!--:1acba3d1:--></div>
+<h2 id="summary-rule-of-thumb-tldr" tabindex="-1"><a class="observablehq-header-anchor" href="#summary-rule-of-thumb-tldr">Summary --- Rule of Thumb (TLDR)</a></h2>
+<p>The <strong><observablehq-loading></observablehq-loading><!--:543ad359-1:-->-value</strong> answers one question:</p>
+<blockquote>
+<p>If nothing special is going on, how often would pure luck give a result at least as surprising as the one I just saw?</p>
+</blockquote>
+<p>A small <observablehq-loading></observablehq-loading><!--:543ad359-2:-->-value means "luck alone rarely does this". A large one means "luck does this all the time".</p>
+<p>More formally: the <observablehq-loading></observablehq-loading><!--:543ad359-3:-->-value is the probability of seeing a result as extreme as (or more extreme than) what you observed, assuming the <strong>Null Hypothesis</strong> (the "it's just luck" assumption) is true.</p>
+<h3 id="the-formula-in-four-parts" tabindex="-1"><a class="observablehq-header-anchor" href="#the-formula-in-four-parts">The Formula in Four Parts</a></h3>
+<p>For a coin tossed <observablehq-loading></observablehq-loading><!--:092e3ae4:--> times that showed <observablehq-loading></observablehq-loading><!--:643c39c0:--> Heads, that probability has four parts:</p>
+<style>
+.pv-formula {
+  --pv-both: #e8a50c;
+  --pv-sum: #4269d0;
+  --pv-ways: #3ca951;
+  --pv-seq: #a463f2;
+  margin: 1rem 0 1.5rem;
+  max-width: 640px;
+}
+.pv-formula .pv-math {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+.pv-formula .pv-math .katex-display { margin: 0; }
+.pv-formula .pv-math .katex-display > .katex { text-align: left; }
+.pv-formula .pv-both { --pv-c: var(--pv-both); }
+.pv-formula .pv-sum { --pv-c: var(--pv-sum); }
+.pv-formula .pv-ways { --pv-c: var(--pv-ways); }
+.pv-formula .pv-seq { --pv-c: var(--pv-seq); }
+.pv-formula .katex .pv-both,
+.pv-formula .katex .pv-sum,
+.pv-formula .katex .pv-ways,
+.pv-formula .katex .pv-seq {
+  display: inline-block;
+  padding: 0.18em 0.32em;
+  border-radius: 0.3em;
+  background: color-mix(in srgb, var(--pv-c) 26%, var(--theme-background));
+  box-shadow: inset 0 -0.14em 0 var(--pv-c);
+}
+.pv-formula .pv-example-label {
+  margin: 0.75rem 0 0;
+  font-size: 0.85em;
+  color: var(--theme-foreground-muted);
+}
+.pv-formula dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem 0.9rem;
+  align-items: center;
+  margin: 0.75rem 0 0;
+  font-size: 0.92em;
+  line-height: 1.35;
+}
+.pv-formula dt { justify-self: center; }
+.pv-formula dd { margin: 0; }
+.pv-formula .pv-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.85em;
+  color: var(--theme-foreground-muted);
+}
+@media (max-width: 480px) {
+  .pv-formula .pv-math { font-size: 0.85em; }
+  .pv-formula .pv-math .pv-ways,
+  .pv-formula .pv-math .pv-sum { padding-left: 0.16em; padding-right: 0.16em; }
+}
+</style>
+<div class="observablehq observablehq--block"><!--:17eba3ee:--></div>
+<h3 id="significant-or-not" tabindex="-1"><a class="observablehq-header-anchor" href="#significant-or-not">Significant or Not</a></h3>
+<ul>
+<li><strong><observablehq-loading></observablehq-loading><!--:b3b9eb53:--></strong>: <strong>Statistically Significant</strong>. Luck alone would produce a result like this at most 1 time in 20.</li>
+<li><strong><observablehq-loading></observablehq-loading><!--:154d07f2:--></strong>: <strong>Not Significant</strong>. The result could easily be random noise.</li>
+</ul>
+<h3 id="quick-tipping-point" tabindex="-1"><a class="observablehq-header-anchor" href="#quick-tipping-point">Quick Tipping Point</a></h3>
+<p>How far from 50/50 do the tosses of a coin have to be before "it's a fair coin" stops being a good explanation?</p>
+<div class="observablehq observablehq--block"><!--:8f8ab60c:--></div>
+<div class="observablehq observablehq--block"><!--:433a9960:--></div>
+<p><a href="#tipping-point-calculator">Try the advanced calculator below</a>.</p>
+<h2 id="why-do-we-care" tabindex="-1"><a class="observablehq-header-anchor" href="#why-do-we-care">Why Do We Care?</a></h2>
+<p>In science, medicine, and critical thinking, we often need to decide if an observation is "real" or just a random fluke. For example:</p>
+<ul>
+<li>Does a new drug <em>actually</em> cure a disease, or did patients get better on their own?</li>
+<li>Is a coin <em>actually</em> rigged, or did we just get lucky with 10 Heads in a row?</li>
+<li>Is a global temperature rise <em>actually</em> significant, or is it normal fluctuation?</li>
+</ul>
+<p>The <strong><observablehq-loading></observablehq-loading><!--:543ad359-4:-->-value</strong> is the standard tool we use to quantify this uncertainty.
+It helps us draw the line between "random noise" and "statistically significant discovery."</p>
+<p>Let's explore the concept from first principles using the following experiment: <strong>tossing a coin</strong>.
+Once the coin makes sense, we will <a href="#from-coins-to-medicine">swap it for a drug trial</a>. It turns out to be the same experiment.</p>
+<h2 id="the-experiment" tabindex="-1"><a class="observablehq-header-anchor" href="#the-experiment">The Experiment</a></h2>
+<p>Imagine we have a coin with two sides: <strong>Heads</strong> and <strong>Tails</strong>.
+If it is fair, each side has an equal probability of appearing</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:2cc7be05:--></p>
+</blockquote>
+<h3 id="dropping-coins-simulation" tabindex="-1"><a class="observablehq-header-anchor" href="#dropping-coins-simulation">"Dropping Coins" Simulation</a></h3>
+<p>We replace tossing a coin <observablehq-loading></observablehq-loading><!--:092e3ae4-1:--> times with a computer simulation of dropping <observablehq-loading></observablehq-loading><!--:092e3ae4-2:--> coins.</p>
+<div class="observablehq observablehq--block"><!--:3e3a66a5:--></div>
+<div class="observablehq observablehq--block"><!--:9ed32162:--></div>
+<p>A small simulation of tossing <observablehq-loading></observablehq-loading><!--:092e3ae4-3:--> coins.</p>
+<div class="observablehq observablehq--block"><!--:f6a099fa:--></div>
+<p>Here are the results of our simulation:</p>
+<div class="observablehq observablehq--block"><observablehq-loading></observablehq-loading><!--:e0a06c4b:--></div>
+<h3 id="expected-count" tabindex="-1"><a class="observablehq-header-anchor" href="#expected-count">Expected Count</a></h3>
+<p>The red line shows the expected count for a perfectly fair coin:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:b69057fc:--></p>
+</blockquote>
+<p>As you increase <observablehq-loading></observablehq-loading><!--:092e3ae4-4:-->, the actual counts should cluster more closely around this line relative to the total size.</p>
+<h2 id="is-the-coin-rigged" tabindex="-1"><a class="observablehq-header-anchor" href="#is-the-coin-rigged">Is the Coin Rigged?</a></h2>
+<p>Let's assume we have three coins, A, B, and C.</p>
+<h3 id="coin-a-simulation" tabindex="-1"><a class="observablehq-header-anchor" href="#coin-a-simulation">"Coin A" Simulation</a></h3>
+<div class="observablehq observablehq--block"><!--:ca516507:--></div>
+<div class="observablehq observablehq--block"><!--:1a77c0c8:--></div>
+<div class="observablehq observablehq--block"><!--:46d82457:--></div>
+<p>Here is the summary of the simulation:</p>
+<div class="observablehq observablehq--block"><!--:df76f6d2:--></div>
+<h3 id="coin-b-simulation" tabindex="-1"><a class="observablehq-header-anchor" href="#coin-b-simulation">"Coin B" Simulation</a></h3>
+<div class="observablehq observablehq--block"><!--:3b391941:--></div>
+<div class="observablehq observablehq--block"><!--:c3f09a61:--></div>
+<p>Here is the summary of the simulation:</p>
+<div class="observablehq observablehq--block"><!--:6c1df0ac:--></div>
+<h3 id="coin-c-simulation" tabindex="-1"><a class="observablehq-header-anchor" href="#coin-c-simulation">"Coin C" Simulation</a></h3>
+<div class="observablehq observablehq--block"><!--:21206889:--></div>
+<div class="observablehq observablehq--block"><!--:3d0a0b43:--></div>
+<p>Here is the summary of the simulation:</p>
+<div class="observablehq observablehq--block"><!--:168fa4db:--></div>
+<h3 id="which-coin-is-rigged" tabindex="-1"><a class="observablehq-header-anchor" href="#which-coin-is-rigged">Which Coin is Rigged?</a></h3>
+<p>If you had to guess which coin is rigged, which one would it be?</p>
+<p>Hold on to your guess. We will <a href="#back-to-the-three-coins">come back to it</a>.</p>
+<h3 id="why-guessing-is-hard" tabindex="-1"><a class="observablehq-header-anchor" href="#why-guessing-is-hard">Why Guessing Is Hard</a></h3>
+<p>Guessing is hard because a fair coin almost never lands on <em>exactly</em> half Heads.
+Toss a fair coin <observablehq-loading></observablehq-loading><!--:06ecc641:--> times and you may well get <observablehq-loading></observablehq-loading><!--:36e5365c:--> or <observablehq-loading></observablehq-loading><!--:568ce894:--> Heads, just by luck.
+So a count that is far from 50/50 proves nothing on its own. The real question is:</p>
+<blockquote>
+<p>How far from 50/50 does the count have to be before "it was just luck" stops being a believable explanation?</p>
+</blockquote>
+<h3 id="what-would-a-fair-coin-do" tabindex="-1"><a class="observablehq-header-anchor" href="#what-would-a-fair-coin-do">What Would a Fair Coin Do?</a></h3>
+<p>To answer that, we first need to know what luck alone looks like.</p>
+<p>So let's take a coin we <em>know</em> is fair and repeat the same experiment many times:
+toss it <observablehq-loading></observablehq-loading><!--:06ecc641-1:--> times, write down the number of Heads, start over.</p>
+<p>Then we compare our own result with all of those results.
+Say the coin we suspect gave us <observablehq-loading></observablehq-loading><!--:568ce894-1:--> Heads out of <observablehq-loading></observablehq-loading><!--:06ecc641-2:-->.</p>
+<div class="observablehq observablehq--block"><!--:27e1788b:--></div>
+<div class="observablehq observablehq--block"><!--:b60c5838:--></div>
+<div class="observablehq observablehq--block"><!--:5c75257d:--></div>
+<div class="observablehq observablehq--block"><!--:3c9eaafe:--></div>
+<div class="observablehq observablehq--block"><!--:7f6622ea:--></div>
+<h3 id="the-value-as-a-share" tabindex="-1"><a class="observablehq-header-anchor" href="#the-value-as-a-share">The <observablehq-loading></observablehq-loading><!--:543ad359-5:-->-Value as a Share</a></h3>
+<p>The share we just counted is the <strong><observablehq-loading></observablehq-loading><!--:543ad359-6:-->-value</strong>:</p>
+<blockquote>
+<p>The <observablehq-loading></observablehq-loading><!--:543ad359-7:-->-value is the share of fair-coin experiments that end up at least as extreme as ours.</p>
+</blockquote>
+<p>The simulation gives an estimate that changes a little on every run.
+The exact value for these settings is <strong><observablehq-loading></observablehq-loading><!--:f6dbc172:--></strong>, and <a href="#the-math-behind-the-calculators">the math section</a> shows where it comes from.</p>
+<p>A few things to try:</p>
+<ul>
+<li>Set the observed Heads to <observablehq-loading></observablehq-loading><!--:0bd07154:-->. The orange bars nearly disappear: a fair coin rarely does that.</li>
+<li>Set it to <observablehq-loading></observablehq-loading><!--:d4539afd:--> or <observablehq-loading></observablehq-loading><!--:36e5365c-1:-->. Almost everything is orange: a fair coin does that all the time.</li>
+<li>Keep the same proportion but toss more: <observablehq-loading></observablehq-loading><!--:32922e39:--> Heads out of <observablehq-loading></observablehq-loading><!--:84118eac:-->. Still 70% Heads, yet now no fair coin gets anywhere near it.</li>
+</ul>
+<h3 id="why-count-both-ends" tabindex="-1"><a class="observablehq-header-anchor" href="#why-count-both-ends">Why Count Both Ends?</a></h3>
+<p>The chart highlights the results on <em>both</em> ends. That is because a coin can be rigged in two directions:</p>
+<ol>
+<li><strong>Heads Bias:</strong> The coin is rigged to show <strong>Heads</strong> more often than it should.</li>
+<li><strong>Tails Bias:</strong> The coin is rigged to show <strong>Tails</strong> more often than it should.</li>
+</ol>
+<p>We don't know in advance in which direction our coin is rigged, so a surprising number of Tails should make us just as suspicious as a surprising number of Heads.
+In <observablehq-loading></observablehq-loading><!--:06ecc641-3:--> tosses, <observablehq-loading></observablehq-loading><!--:c5e2a9ca:--> Heads is exactly as far from the middle as <observablehq-loading></observablehq-loading><!--:568ce894-2:--> Heads, so both ends count.</p>
+<p>This is called a <strong>two-sided</strong> (or two-tailed) test, and it is the one we use in this article.
+If we only cared about one direction, we would count one end only: a <strong>one-sided</strong> test.</p>
+<h3 id="the-vocabulary" tabindex="-1"><a class="observablehq-header-anchor" href="#the-vocabulary">The Vocabulary</a></h3>
+<p>Statisticians have names for the pieces we just used:</p>
+<ul>
+<li><strong>Null Hypothesis</strong> (<observablehq-loading></observablehq-loading><!--:2ccee10a:-->): the boring explanation. "The coin is fair, and whatever we saw was luck."</li>
+<li><strong><observablehq-loading></observablehq-loading><!--:543ad359-8:-->-value</strong>: the probability of a result at least as extreme as ours, assuming <observablehq-loading></observablehq-loading><!--:2ccee10a-1:--> is true.</li>
+<li><strong>Significance Level</strong> (<observablehq-loading></observablehq-loading><!--:00d37d2c:-->): the line we draw, before the experiment, for "too rare to be luck". The usual choice is <observablehq-loading></observablehq-loading><!--:0a44ff1d:-->, or <observablehq-loading></observablehq-loading><!--:d4539afd-1:-->%.</li>
+</ul>
+<h3 id="the-decision-rule" tabindex="-1"><a class="observablehq-header-anchor" href="#the-decision-rule">The Decision Rule</a></h3>
+<p>If the <observablehq-loading></observablehq-loading><!--:543ad359-9:-->-value is at or below <observablehq-loading></observablehq-loading><!--:00d37d2c-1:-->, we <strong>reject</strong> <observablehq-loading></observablehq-loading><!--:2ccee10a-2:--> and conclude the coin is <strong>likely rigged</strong>.
+Otherwise we <strong>fail to reject</strong> <observablehq-loading></observablehq-loading><!--:2ccee10a-3:-->: we don't have enough evidence against the fair coin. That is not the same as proving the coin is fair.</p>
+<p>The line has a price. With <observablehq-loading></observablehq-loading><!--:c43d4e9c:-->, a perfectly fair coin still crosses it in up to <observablehq-loading></observablehq-loading><!--:35d5820b:--> experiment out of <observablehq-loading></observablehq-loading><!--:d586fe81:-->, and gets accused for nothing.
+The other side of that number, <observablehq-loading></observablehq-loading><!--:018f763e:-->%, is called the <strong>confidence level</strong>.</p>
+<h3 id="what-the-value-does-not-say" tabindex="-1"><a class="observablehq-header-anchor" href="#what-the-value-does-not-say">What the <observablehq-loading></observablehq-loading><!--:543ad359-10:-->-Value Does Not Say</a></h3>
+<p>One caution: the <observablehq-loading></observablehq-loading><!--:543ad359-11:-->-value is <strong>not</strong> the probability that the coin is fair.
+It is computed by <em>assuming</em> the coin is fair.
+So <observablehq-loading></observablehq-loading><!--:0bbd4da5:--> does not mean "there is a <observablehq-loading></observablehq-loading><!--:c5e2a9ca-1:-->% chance the coin is fair". It means "a fair coin would do this <observablehq-loading></observablehq-loading><!--:c5e2a9ca-2:-->% of the time".</p>
+<h3 id="tipping-point-calculator" tabindex="-1"><a class="observablehq-header-anchor" href="#tipping-point-calculator">Tipping Point Calculator</a></h3>
+<p>Enter your criteria below to find the <strong>tipping point</strong>: the number of Heads at which a fair coin stops being a believable explanation.</p>
+<ol>
+<li><strong>Confidence Level (<observablehq-loading></observablehq-loading><!--:8ffc7a7c:-->):</strong> <observablehq-loading></observablehq-loading><!--:6053d0de:-->% means <observablehq-loading></observablehq-loading><!--:c43d4e9c-1:-->. We accept that a fair coin gets falsely accused at most <observablehq-loading></observablehq-loading><!--:d4539afd-2:-->% of the time.</li>
+<li><strong>Tosses (<observablehq-loading></observablehq-loading><!--:092e3ae4-5:-->):</strong> The total number of tosses.</li>
+</ol>
+<div class="observablehq observablehq--block"><!--:05bb3926:--></div>
+<div class="observablehq observablehq--block"><!--:4a623e32:--></div>
+<h3 id="result" tabindex="-1"><a class="observablehq-header-anchor" href="#result">Result</a></h3>
+<div class="observablehq observablehq--block"><!--:b4403f5c:--></div>
+<div class="observablehq observablehq--block"><!--:33fc7206:--></div>
+<h3 id="quick-value-calculator" tabindex="-1"><a class="observablehq-header-anchor" href="#quick-value-calculator">Quick <observablehq-loading></observablehq-loading><!--:543ad359-12:-->-Value Calculator</a></h3>
+<p>Here is the other way around, where we want to calculate the <observablehq-loading></observablehq-loading><!--:543ad359-13:-->-value given a number of tosses and a number of Heads.</p>
+<div class="observablehq observablehq--block"><!--:5070cc5e:--></div>
+<div class="observablehq observablehq--block"><!--:435fa219:--></div>
+<h3 id="value-result" tabindex="-1"><a class="observablehq-header-anchor" href="#value-result"><observablehq-loading></observablehq-loading><!--:543ad359-14:-->-Value Result</a></h3>
+<div class="observablehq observablehq--block"><!--:bab43ce7:--></div>
+<h3 id="back-to-the-three-coins" tabindex="-1"><a class="observablehq-header-anchor" href="#back-to-the-three-coins">Back to the Three Coins</a></h3>
+<p>Now we can judge coins A, B and C with something better than a guess.
+The table uses the tosses you made above, so it changes when you move those sliders.</p>
+<div class="observablehq observablehq--block"><!--:779fa1d5:--></div>
+<p>Compare it with your guess, then check the answer.</p>
+<details>
+<summary>Show how the three coins were really built</summary>
+<ul>
+<li><strong>Coin A</strong> is rigged towards Tails: it lands on Heads only <observablehq-loading></observablehq-loading><!--:d586fe81-1:-->% of the time.</li>
+<li><strong>Coin B</strong> is fair.</li>
+<li><strong>Coin C</strong> is rigged towards Heads: it lands on Heads <observablehq-loading></observablehq-loading><!--:07c388ed:-->% of the time.</li>
+</ul>
+</details>
+<h3 id="why-ten-tosses-are-not-enough" tabindex="-1"><a class="observablehq-header-anchor" href="#why-ten-tosses-are-not-enough">Why Ten Tosses Are Not Enough</a></h3>
+<p>With only <observablehq-loading></observablehq-loading><!--:06ecc641-4:--> tosses each, the table is often wrong about A and C.
+They are heavily rigged, yet <observablehq-loading></observablehq-loading><!--:06ecc641-5:--> tosses catch them only about <observablehq-loading></observablehq-loading><!--:bcedb306:--> times out of <observablehq-loading></observablehq-loading><!--:06ecc641-6:-->: a small experiment leaves luck a lot of room.
+Give each coin <observablehq-loading></observablehq-loading><!--:84118eac-1:--> tosses and they get caught practically every time.</p>
+<p>And the fair Coin B? Now and then it gets accused anyway. That is the price of <observablehq-loading></observablehq-loading><!--:00d37d2c-2:--> we talked about: up to <observablehq-loading></observablehq-loading><!--:35d5820b-1:--> time in <observablehq-loading></observablehq-loading><!--:d586fe81-2:-->.</p>
+<h2 id="from-coins-to-medicine" tabindex="-1"><a class="observablehq-header-anchor" href="#from-coins-to-medicine">From Coins to Medicine</a></h2>
+<p>A coin toss can represent any yes/no outcome that depends partly on luck.
+Swap the words, and the same test answers the first question from the top of this article:</p>
+<blockquote>
+<p>Does a new drug <em>actually</em> cure a disease, or did patients get better on their own?</p>
+</blockquote>
+<h3 id="the-drug-as-a-rigged-coin" tabindex="-1"><a class="observablehq-header-anchor" href="#the-drug-as-a-rigged-coin">The Drug as a Rigged Coin</a></h3>
+<p>Imagine a disease from which <strong>half</strong> of the patients recover within a week on their own, with no treatment at all.
+A company claims its new drug improves those odds.</p>
+<table>
+<thead>
+<tr>
+<th>The coin</th>
+<th>The drug trial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One toss</td>
+<td>One patient who takes the drug</td>
+</tr>
+<tr>
+<td>Heads</td>
+<td>The patient recovers within a week</td>
+</tr>
+<tr>
+<td>Tails</td>
+<td>The patient does not</td>
+</tr>
+<tr>
+<td>The coin is fair</td>
+<td>The drug does nothing: every patient still has a <observablehq-loading></observablehq-loading><!--:8b59f4c9:-->% chance of recovering</td>
+</tr>
+<tr>
+<td>The coin is rigged</td>
+<td>The drug changes the odds</td>
+</tr>
+<tr>
+<td><observablehq-loading></observablehq-loading><!--:643c39c0-1:--> Heads in <observablehq-loading></observablehq-loading><!--:092e3ae4-6:--> tosses</td>
+<td><observablehq-loading></observablehq-loading><!--:643c39c0-2:--> recoveries among <observablehq-loading></observablehq-loading><!--:092e3ae4-7:--> patients</td>
+</tr>
+</tbody>
+</table>
+<p>In other words, the drug promises to <strong>rig the coin</strong> in the patient's favor.
+And the skeptic's answer, "those patients would have recovered anyway", is the <strong>Null Hypothesis</strong>.</p>
+<h3 id="same-recovery-rate-opposite-verdicts" tabindex="-1"><a class="observablehq-header-anchor" href="#same-recovery-rate-opposite-verdicts">Same Recovery Rate, Opposite Verdicts</a></h3>
+<p>Say <observablehq-loading></observablehq-loading><!--:06ecc641-7:--> patients take the drug and <observablehq-loading></observablehq-loading><!--:568ce894-3:--> recover.
+<observablehq-loading></observablehq-loading><!--:32922e39-1:-->% instead of <observablehq-loading></observablehq-loading><!--:8b59f4c9-1:-->% sounds like a success.
+But we already know this number: <observablehq-loading></observablehq-loading><!--:568ce894-4:--> out of <observablehq-loading></observablehq-loading><!--:06ecc641-8:--> has a <observablehq-loading></observablehq-loading><!--:543ad359-15:-->-value of <observablehq-loading></observablehq-loading><!--:75cbb4c2:-->.
+Untreated patients would produce a result this far from 50/50 in one trial out of three. There is nothing to see yet.</p>
+<p>Now say <observablehq-loading></observablehq-loading><!--:84118eac-2:--> patients take it and <observablehq-loading></observablehq-loading><!--:32922e39-2:--> recover. Still <observablehq-loading></observablehq-loading><!--:32922e39-3:-->%.
+This time the <observablehq-loading></observablehq-loading><!--:543ad359-16:-->-value is about <observablehq-loading></observablehq-loading><!--:846ed547:-->: luck alone does this less than once in <observablehq-loading></observablehq-loading><!--:a22e8238:--> trials.</p>
+<p>Same recovery rate, opposite verdicts. The only thing that changed is the number of patients.</p>
+<h3 id="run-your-own-trial" tabindex="-1"><a class="observablehq-header-anchor" href="#run-your-own-trial">Run Your Own Trial</a></h3>
+<p>Here you get to play both roles.
+As the one who built the simulation, you decide what the drug <em>really</em> does.
+As the researcher, you only see who recovered, and have to judge from that.</p>
+<div class="observablehq observablehq--block"><!--:8c0f920e:--></div>
+<div class="observablehq observablehq--block"><!--:08ce763c:--></div>
+<p>Moving a slider already runs a new trial, with a new group of patients. The button runs one more trial with the same settings.</p>
+<div class="observablehq observablehq--block"><!--:85172aa1:--></div>
+<div class="observablehq observablehq--block"><!--:8c571060:--></div>
+<p>A few things to try:</p>
+<ul>
+<li>Leave the drug at <observablehq-loading></observablehq-loading><!--:32922e39-4:-->% with <observablehq-loading></observablehq-loading><!--:06ecc641-9:--> patients and run several trials. The drug truly works, and still most trials cannot tell it apart from luck.</li>
+<li>Raise the patients to <observablehq-loading></observablehq-loading><!--:84118eac-3:-->. Now nearly every trial catches it.</li>
+<li>Set the drug to <observablehq-loading></observablehq-loading><!--:8b59f4c9-2:-->%, a drug that does nothing, and keep running trials. Every so often one of them comes out "significant" anyway. This is the false alarm that <observablehq-loading></observablehq-loading><!--:c43d4e9c-2:--> allows.</li>
+<li>Set the drug to <observablehq-loading></observablehq-loading><!--:18bbaa46:-->% with <observablehq-loading></observablehq-loading><!--:06ecc641-10:--> patients and click the button until a trial comes out "significant". Then look at the recovery rate in that trial. <a href="#trying-until-it-works">The next section</a> explains what you will see.</li>
+</ul>
+<h3 id="trying-until-it-works" tabindex="-1"><a class="observablehq-header-anchor" href="#trying-until-it-works">Trying Until It Works</a></h3>
+<p>Click the button enough times and sooner or later a trial comes out "Statistically Significant", whatever the drug really does.</p>
+<div class="observablehq observablehq--block"><!--:243d707d:--></div>
+<p>The same happens with a drug that does nothing.
+With <observablehq-loading></observablehq-loading><!--:06ecc641-11:--> patients, such a drug passes the test in <observablehq-loading></observablehq-loading><!--:2d93dd61:-->% of the trials. Run <observablehq-loading></observablehq-loading><!--:8b59f4c9-3:--> trials and the chance that at least one of them passes is <observablehq-loading></observablehq-loading><!--:72e2af0a:-->%.</p>
+<p>The <observablehq-loading></observablehq-loading><!--:543ad359-17:-->-value describes <strong>one</strong> attempt, planned in advance.
+If we make many attempts and then report only the one that passed, "luck does this at most <observablehq-loading></observablehq-loading><!--:35d5820b-2:--> time in <observablehq-loading></observablehq-loading><!--:d586fe81-3:-->" is no longer true: we gave luck many chances.
+Reporting only the attempt that passed is called <strong><observablehq-loading></observablehq-loading><!--:543ad359-18:-->-hacking</strong>.</p>
+<h4 id="the-forms-of-hacking" tabindex="-1"><a class="observablehq-header-anchor" href="#the-forms-of-hacking">The Forms of <observablehq-loading></observablehq-loading><!--:543ad359-19:-->-Hacking</a></h4>
+<p>Repeating a whole trial many times is expensive, so in real research <observablehq-loading></observablehq-loading><!--:543ad359-20:-->-hacking usually takes other forms.
+They all have the same effect: luck gets more than one chance.</p>
+<ul>
+<li><strong>Stopping when the result looks good.</strong> The researchers check the data after every new patient, and stop the trial at the moment the <observablehq-loading></observablehq-loading><!--:543ad359-21:-->-value drops below <observablehq-loading></observablehq-loading><!--:0a44ff1d-1:-->.</li>
+<li><strong>Measuring many things.</strong> They follow <observablehq-loading></observablehq-loading><!--:d586fe81-4:--> symptoms, and report the one symptom that came out significant.</li>
+<li><strong>Searching in subgroups.</strong> The drug shows nothing for all the patients together, but it shows something for women over <observablehq-loading></observablehq-loading><!--:8b59f4c9-4:-->, so the report is about them.</li>
+<li><strong>Trying several analyses.</strong> They remove a few "unusual" patients, or change the statistical test, until the result passes.</li>
+</ul>
+<h4 id="publication-bias" tabindex="-1"><a class="observablehq-header-anchor" href="#publication-bias">Publication Bias</a></h4>
+<p>There is a related problem in which nobody cheats.
+Many teams run one honest trial each. The journals publish mostly the trials that came out significant.
+The reader sees the one trial that passed and never sees the others. This is called <strong>publication bias</strong>.</p>
+<h4 id="small-trials-that-pass-exaggerate" tabindex="-1"><a class="observablehq-header-anchor" href="#small-trials-that-pass-exaggerate">Small Trials That Pass Exaggerate</a></h4>
+<p>With <observablehq-loading></observablehq-loading><!--:06ecc641-12:--> patients, the only way to pass the test is to have <observablehq-loading></observablehq-loading><!--:0bd07154-1:--> or <observablehq-loading></observablehq-loading><!--:06ecc641-13:--> recoveries (or <observablehq-loading></observablehq-loading><!--:db10b635:--> or <observablehq-loading></observablehq-loading><!--:35d5820b-3:-->).
+So when a drug that really lifts the recovery rate to <observablehq-loading></observablehq-loading><!--:18bbaa46-1:-->% passes a small trial, that trial almost always shows <observablehq-loading></observablehq-loading><!--:9f446d9d:-->% or <observablehq-loading></observablehq-loading><!--:84118eac-4:-->%.
+A small trial can pass only by showing a very large effect. When the real effect is modest, the trials that pass exaggerate it.</p>
+<h4 id="the-defence-decide-before-you-look" tabindex="-1"><a class="observablehq-header-anchor" href="#the-defence-decide-before-you-look">The Defence: Decide Before You Look</a></h4>
+<p>The usual defence is <strong>pre-registration</strong>.
+Before the trial starts, the researchers publish how many patients they will include, what they will measure, and how they will analyze the results.
+After that, a result that was chosen because it looked good is easy to notice.</p>
+<h3 id="what-the-coin-leaves-out" tabindex="-1"><a class="observablehq-header-anchor" href="#what-the-coin-leaves-out">What the Coin Leaves Out</a></h3>
+<p>The coin made one thing easy for us: we <em>knew</em> that a fair coin lands on Heads half of the time.
+A real trial does not have that advantage, and a few more things change once patients are involved:</p>
+<ul>
+<li><strong>Nobody knows the untreated recovery rate exactly.</strong> It depends on the patients, the hospital, the season. So a real trial does not compare the drug with a known <observablehq-loading></observablehq-loading><!--:8b59f4c9-5:-->%. It splits the patients in two groups, gives one the drug and the other a placebo, and compares the two. That is two coins tested against each other, not one coin against a known standard.</li>
+<li><strong>Significant does not mean important.</strong> With enough patients, even a tiny effect becomes statistically significant: <observablehq-loading></observablehq-loading><!--:d5b88dac:--> recoveries among <observablehq-loading></observablehq-loading><!--:a22e8238-1:--> patients (<observablehq-loading></observablehq-loading><!--:0d261bdc:-->% instead of <observablehq-loading></observablehq-loading><!--:8b59f4c9-6:-->%) already has a <observablehq-loading></observablehq-loading><!--:543ad359-22:-->-value below <observablehq-loading></observablehq-loading><!--:0a44ff1d-2:-->. The <observablehq-loading></observablehq-loading><!--:543ad359-23:-->-value tells us an effect is probably there. It says nothing about how big it is.</li>
+<li><strong>The <observablehq-loading></observablehq-loading><!--:543ad359-24:-->-value is not the chance that the drug works.</strong> Just like with the coin, it is computed by assuming the drug does nothing.</li>
+</ul>
+<h2 id="the-math-behind-the-calculators" tabindex="-1"><a class="observablehq-header-anchor" href="#the-math-behind-the-calculators">The Math Behind the Calculators</a></h2>
+<p>To understand how the <strong>tipping point</strong> or <observablehq-loading></observablehq-loading><!--:543ad359-25:-->-value is calculated, let's consider <strong>only</strong> the following example:</p>
+<blockquote>
+<p>Out of <observablehq-loading></observablehq-loading><!--:06ecc641-14:--> coin flips, we got <observablehq-loading></observablehq-loading><!--:568ce894-5:--> <strong>Heads</strong>.</p>
+</blockquote>
+<p>Then we ask ourselves:</p>
+<blockquote>
+<p>If the coin is fair (no bias towards any of the sides), what is the probability of it landing on that many <strong>Heads</strong> in <observablehq-loading></observablehq-loading><!--:06ecc641-15:--> tosses?</p>
+</blockquote>
+<p>For landing on Heads, remember the probability formula:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:98b14948:--></p>
+</blockquote>
+<h3 id="which-results-count-as-extreme" tabindex="-1"><a class="observablehq-header-anchor" href="#which-results-count-as-extreme">Which Results Count as Extreme?</a></h3>
+<p>To find the <observablehq-loading></observablehq-loading><!--:543ad359-26:-->-value, we don't just look at the probability of the result we got, i.e. <observablehq-loading></observablehq-loading><!--:568ce894-6:--> <strong>Heads</strong>.
+We have to look at how likely it is to get a result at least as <strong>extreme</strong> as the one we observed.</p>
+<p>If <strong>extreme</strong> means straying far away from the expected average (the average would be <observablehq-loading></observablehq-loading><!--:2527c902:--> <strong>Heads</strong>), then:</p>
+<blockquote>
+<p>Which other outcomes would be considered more extreme than getting <observablehq-loading></observablehq-loading><!--:568ce894-7:--> <strong>Heads</strong>?</p>
+</blockquote>
+<p>To calculate the <observablehq-loading></observablehq-loading><!--:543ad359-27:-->-value (remember, this is a two-sided test) we need the probability of the result we got (<observablehq-loading></observablehq-loading><!--:568ce894-8:-->) plus the probability of anything more extreme.</p>
+<p>So, on the <em>high side</em> (lots of Heads), we care about the probability of getting <observablehq-loading></observablehq-loading><!--:568ce894-9:-->, <observablehq-loading></observablehq-loading><!--:216ed460:-->, <observablehq-loading></observablehq-loading><!--:0bd07154-2:-->, or <observablehq-loading></observablehq-loading><!--:06ecc641-16:--> <strong>Heads</strong>.</p>
+<p>But we also have to consider the <em>low side</em>.
+If the coin were rigged to favor <strong>Tails</strong>, we would see very few <strong>Heads</strong>.</p>
+<blockquote>
+<p>If <observablehq-loading></observablehq-loading><!--:568ce894-10:--> Heads is "<observablehq-loading></observablehq-loading><!--:264b8ed6:--> steps" away from the average of <observablehq-loading></observablehq-loading><!--:d4539afd-3:-->, what number of Heads would be "<observablehq-loading></observablehq-loading><!--:264b8ed6-1:--> steps" away on the lower side?</p>
+</blockquote>
+<p>Since the average is <observablehq-loading></observablehq-loading><!--:d4539afd-4:-->, getting <observablehq-loading></observablehq-loading><!--:c5e2a9ca-3:--> <strong>Heads</strong> is just as "extreme" (<observablehq-loading></observablehq-loading><!--:264b8ed6-2:--> steps away) as getting <observablehq-loading></observablehq-loading><!--:568ce894-11:--> <strong>Heads</strong>, just in the opposite direction.</p>
+<div class="observablehq observablehq--block"><!--:25b67736:--></div>
+<p>The chart shows every result <observablehq-loading></observablehq-loading><!--:06ecc641-17:--> tosses can give. The red line marks the average, and the number above each bar says how many different sequences of Heads and Tails lead to that result (we will compute those numbers in a moment).
+The orange bars are the results at least <observablehq-loading></observablehq-loading><!--:264b8ed6-3:--> steps away from the average, on either side.</p>
+<p>This is why we call it a two-sided/two-tailed test: we care about extremes on both ends because the coin could be rigged to favor <strong>Heads</strong> <strong>OR</strong> <strong>Tails</strong>.</p>
+<p>To find the <observablehq-loading></observablehq-loading><!--:543ad359-28:-->-value, we need to add up the probabilities of all these extreme outcomes:</p>
+<ol>
+<li>High side: <observablehq-loading></observablehq-loading><!--:568ce894-12:-->, <observablehq-loading></observablehq-loading><!--:216ed460-1:-->, <observablehq-loading></observablehq-loading><!--:0bd07154-3:-->, <observablehq-loading></observablehq-loading><!--:06ecc641-18:--> <strong>Heads</strong></li>
+<li>Low side: <observablehq-loading></observablehq-loading><!--:c5e2a9ca-4:-->, <observablehq-loading></observablehq-loading><!--:264b8ed6-4:-->, <observablehq-loading></observablehq-loading><!--:35d5820b-4:-->, <observablehq-loading></observablehq-loading><!--:db10b635-1:--> <strong>Heads</strong></li>
+</ol>
+<p>Because the fair coin (<observablehq-loading></observablehq-loading><!--:b1c8546d:-->) is symmetric, the probability of the <em>high side</em> is identical to the probability of the low side.
+We can just calculate the probability for the <em>high side</em> (<observablehq-loading></observablehq-loading><!--:568ce894-13:-->, <observablehq-loading></observablehq-loading><!--:216ed460-2:-->, <observablehq-loading></observablehq-loading><!--:0bd07154-4:-->, <observablehq-loading></observablehq-loading><!--:06ecc641-19:-->) and double it.</p>
+<h3 id="the-probability-of-exactly-7-heads" tabindex="-1"><a class="observablehq-header-anchor" href="#the-probability-of-exactly-7-heads">The Probability of Exactly 7 Heads</a></h3>
+<blockquote>
+<p>How to calculate the probability of getting exactly <observablehq-loading></observablehq-loading><!--:568ce894-14:--> Heads in <observablehq-loading></observablehq-loading><!--:06ecc641-20:--> tosses?</p>
+</blockquote>
+<p>First, we consider the probability of getting exactly <observablehq-loading></observablehq-loading><!--:568ce894-15:--> Heads in <observablehq-loading></observablehq-loading><!--:06ecc641-21:--> tosses:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:4cd8e970:--></p>
+</blockquote>
+<p>We're missing two pieces.</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:0d60f648:--></p>
+</blockquote>
+<h4 id="first-piece-one-specific-sequence" tabindex="-1"><a class="observablehq-header-anchor" href="#first-piece-one-specific-sequence">First Piece: One Specific Sequence</a></h4>
+<p>The first piece is the probability of <em>one specific sequence</em> with <observablehq-loading></observablehq-loading><!--:568ce894-16:--> Heads, for example <code>H H H H H H H T T T</code>.
+We tossed the coin <observablehq-loading></observablehq-loading><!--:06ecc641-22:--> times, so if we got <observablehq-loading></observablehq-loading><!--:568ce894-17:--> Heads, we also got <observablehq-loading></observablehq-loading><!--:c5e2a9ca-5:--> Tails.
+Every single toss has a probability of <observablehq-loading></observablehq-loading><!--:25748673:-->, whichever side it shows, and the tosses don't influence each other, so we multiply:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:d7867860:--></p>
+</blockquote>
+<p>The formula looks like:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:0362c8b4:--></p>
+</blockquote>
+<h4 id="second-piece-the-number-of-sequences" tabindex="-1"><a class="observablehq-header-anchor" href="#second-piece-the-number-of-sequences">Second Piece: The Number of Sequences</a></h4>
+<p>The second piece is the number of such sequences: the number of ways to arrange <observablehq-loading></observablehq-loading><!--:568ce894-18:--> Heads in <observablehq-loading></observablehq-loading><!--:06ecc641-23:--> tosses.</p>
+<p>The <strong>Heads</strong> don't have to appear first. They could be mixed in (e.g., <code>H T H T H H H H T H</code>).</p>
+<p>Let's consider this simulation, where we can see the different ways to arrange <observablehq-loading></observablehq-loading><!--:568ce894-19:--> <strong>Heads</strong> and <observablehq-loading></observablehq-loading><!--:c5e2a9ca-6:--> <strong>Tails</strong>.</p>
+<p>Use the inputs to change the number of <strong>Heads</strong> and <strong>Tails</strong> and the number of shuffles.</p>
+<div class="observablehq observablehq--block"><!--:28c0cd85:--></div>
+<div class="observablehq observablehq--block"><!--:0823d89e:--></div>
+<p>Back to the math.</p>
+<blockquote>
+<p>We need to count how many different "shuffles" or ways there are to get <observablehq-loading></observablehq-loading><!--:568ce894-20:--> <strong>Heads</strong> out of <observablehq-loading></observablehq-loading><!--:06ecc641-24:-->.</p>
+</blockquote>
+<p>Since we have <observablehq-loading></observablehq-loading><!--:06ecc641-25:--> tosses and want to choose which <observablehq-loading></observablehq-loading><!--:568ce894-21:--> of them are <strong>Heads</strong> (and the rest will be <strong>Tails</strong>), we need to calculate the unique arrangements of coins.
+This is called a combination: it's an arrangement where the order doesn't matter.
+The formula is called the "binomial coefficient" (for some historical reasons we won't go into here).
+It is also known as combinations or choices:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:f1169e94:--></p>
+</blockquote>
+<p>We read it as "how many ways can we choose <observablehq-loading></observablehq-loading><!--:643c39c0-3:--> objects out of <observablehq-loading></observablehq-loading><!--:092e3ae4-8:-->" objects.</p>
+<p>For <observablehq-loading></observablehq-loading><!--:568ce894-22:--> Heads out of <observablehq-loading></observablehq-loading><!--:06ecc641-26:--> that gives <observablehq-loading></observablehq-loading><!--:500a7ac2:-->, the number above the bar for <observablehq-loading></observablehq-loading><!--:568ce894-23:--> in the chart.</p>
+<p>So the final formula is:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:2c187b0a:--></p>
+</blockquote>
+<h3 id="adding-8-9-and-10-heads" tabindex="-1"><a class="observablehq-header-anchor" href="#adding-8-9-and-10-heads">Adding 8, 9 and 10 Heads</a></h3>
+<p>Now we consider the other extreme cases:</p>
+<ol>
+<li>8 Heads and 2 Tails, i.e. <observablehq-loading></observablehq-loading><!--:8bd492c7:--></li>
+<li>9 Heads and 1 Tail, i.e. <observablehq-loading></observablehq-loading><!--:cb9d112a:--></li>
+<li>10 Heads and 0 Tails, i.e. <observablehq-loading></observablehq-loading><!--:53e8debf:--></li>
+</ol>
+<p>We observe that the second part of the formula is the same for all cases:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:e0c1f400:--></p>
+</blockquote>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:af9d80fe:--></p>
+</blockquote>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:7594a7bd:--></p>
+</blockquote>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:7077e261:--></p>
+</blockquote>
+<p>The first part of the formula is different:</p>
+<ol>
+<li>the number of combinations of <observablehq-loading></observablehq-loading><!--:216ed460-3:--> out of <observablehq-loading></observablehq-loading><!--:06ecc641-27:-->, <observablehq-loading></observablehq-loading><!--:e2d0aefe:--></li>
+<li>the number of combinations of <observablehq-loading></observablehq-loading><!--:0bd07154-5:--> out of <observablehq-loading></observablehq-loading><!--:06ecc641-28:-->, <observablehq-loading></observablehq-loading><!--:c44b972e:--></li>
+<li>the number of combinations of <observablehq-loading></observablehq-loading><!--:06ecc641-29:--> out of <observablehq-loading></observablehq-loading><!--:06ecc641-30:-->, <observablehq-loading></observablehq-loading><!--:6448ff77:--></li>
+</ol>
+<p>So let's sum up all the ways to get a result <strong>at least as extreme as <observablehq-loading></observablehq-loading><!--:568ce894-24:--> Heads</strong> on the <em>high side</em>:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:7fcddbf4:--></p>
+</blockquote>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:411d7cf9:--></p>
+</blockquote>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:341335e1:--></p>
+</blockquote>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:02db6f7f:--></p>
+</blockquote>
+<h3 id="doubling-for-the-low-side" tabindex="-1"><a class="observablehq-header-anchor" href="#doubling-for-the-low-side">Doubling for the Low Side</a></h3>
+<p>Since it is a symmetric two-tailed test, the ways for the <em>low side</em> are the same.</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:298f6ae1:--></p>
+</blockquote>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:687aa290:--></p>
+</blockquote>
+<p>This is the two-tailed <observablehq-loading></observablehq-loading><!--:543ad359-29:-->-value.</p>
+<h3 id="reading-the-result" tabindex="-1"><a class="observablehq-header-anchor" href="#reading-the-result">Reading the Result</a></h3>
+<p>The <observablehq-loading></observablehq-loading><!--:543ad359-30:-->-value is <observablehq-loading></observablehq-loading><!--:29422e7f:-->, which is bigger than <observablehq-loading></observablehq-loading><!--:16a60c8a:-->, so we fail to reject <observablehq-loading></observablehq-loading><!--:2ccee10a-4:-->.</p>
+<p>Here is what that number tells us:
+If you had a perfectly fair coin and repeated this <observablehq-loading></observablehq-loading><!--:06ecc641-31:-->-toss experiment many times,
+you would see a result this extreme (or more extreme) about <strong><observablehq-loading></observablehq-loading><!--:34729470:-->% of the time</strong> just by pure luck.</p>
+<p>In statistics, we need a standard to decide if an event is "rare enough" to reject our assumption that the coin is fair.
+This standard is called the <strong>Significance Level</strong> (symbol: <observablehq-loading></observablehq-loading><!--:00d37d2c-3:-->), and it is commonly set at <strong><observablehq-loading></observablehq-loading><!--:0a44ff1d-3:--></strong> (<observablehq-loading></observablehq-loading><!--:d4539afd-5:-->%).</p>
+<ul>
+<li>If the <observablehq-loading></observablehq-loading><!--:543ad359-31:-->-value is <strong>at or below <observablehq-loading></observablehq-loading><!--:00d37d2c-4:--></strong>, the event is so rare that we reject the <strong>Null Hypothesis</strong> (we say the coin is likely rigged).</li>
+<li>If the <observablehq-loading></observablehq-loading><!--:543ad359-32:-->-value is <strong>greater than <observablehq-loading></observablehq-loading><!--:00d37d2c-5:--></strong>, the event could easily happen by chance, so we fail to reject the <strong>Null Hypothesis</strong> (the coin could well be fair).</li>
+</ul>
+<h3 id="the-one-tailed-value" tabindex="-1"><a class="observablehq-header-anchor" href="#the-one-tailed-value">The one-tailed <observablehq-loading></observablehq-loading><!--:543ad359-33:-->-value</a></h3>
+<p>The one-tailed <observablehq-loading></observablehq-loading><!--:543ad359-34:-->-value is the probability of getting a result as extreme as or more extreme than the observed result, in one direction only.</p>
+<p>Suppose we only suspect the coin of being rigged towards <strong>Heads</strong>. Then only the <em>high side</em> counts:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:6d7cde4f:--></p>
+</blockquote>
+<p>For a fair coin this is exactly half of the two-tailed <observablehq-loading></observablehq-loading><!--:543ad359-35:-->-value.</p>
+<h3 id="generic-formula-for-two-tailed-value" tabindex="-1"><a class="observablehq-header-anchor" href="#generic-formula-for-two-tailed-value">Generic Formula for Two-Tailed <observablehq-loading></observablehq-loading><!--:543ad359-36:-->-Value</a></h3>
+<p>Assuming we observed more heads than average (so <observablehq-loading></observablehq-loading><!--:10890db4:-->), the formula for the two-tailed <observablehq-loading></observablehq-loading><!--:543ad359-37:-->-value is:</p>
+<div class="observablehq observablehq--block"><observablehq-loading></observablehq-loading><!--:a70d36ab:--></div>
+<p>This literally translates to:</p>
+<blockquote>
+<p>Calculate the probability for <observablehq-loading></observablehq-loading><!--:82e0ed16:--> heads, where <observablehq-loading></observablehq-loading><!--:82e0ed16-1:--> starts at your result <observablehq-loading></observablehq-loading><!--:643c39c0-4:--> and goes up to <observablehq-loading></observablehq-loading><!--:092e3ae4-9:-->. Add them all up. Then double it.</p>
+</blockquote>
+<h3 id="another-approach-for-doing-the-math" tabindex="-1"><a class="observablehq-header-anchor" href="#another-approach-for-doing-the-math">Another Approach for Doing the Math</a></h3>
+<p>As some of you have noticed, the problem can also be reduced to:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:05eef002:--></p>
+</blockquote>
+<p>The <strong>number of ways to get at least 7 Heads</strong> are the sum of the combinations of <observablehq-loading></observablehq-loading><!--:568ce894-25:-->, <observablehq-loading></observablehq-loading><!--:216ed460-4:-->, <observablehq-loading></observablehq-loading><!--:0bd07154-6:-->, and <observablehq-loading></observablehq-loading><!--:06ecc641-32:-->, i.e. <observablehq-loading></observablehq-loading><!--:a6597fb3:-->.</p>
+<h4 id="counting-every-possible-outcome" tabindex="-1"><a class="observablehq-header-anchor" href="#counting-every-possible-outcome">Counting Every Possible Outcome</a></h4>
+<p>The <strong>total number of possible outcomes</strong> for <observablehq-loading></observablehq-loading><!--:06ecc641-33:--> tosses is the number of strings of this type:</p>
+<blockquote>
+<p><code>HHHHHHHHHH</code></p>
+<p><code>HHHHHHHHHT</code></p>
+<p><code>HHHHHHHHTH</code></p>
+<p>...</p>
+<p><code>TTTTTTTTTT</code></p>
+</blockquote>
+<p>This is the same as binary numbers from <observablehq-loading></observablehq-loading><!--:db10b635-2:--> to <observablehq-loading></observablehq-loading><!--:8730a784:-->.
+If we replace <code>H</code> with <code>0</code> and <code>T</code> with <code>1</code>:</p>
+<blockquote>
+<p><code>0000000000</code></p>
+<p><code>0000000001</code></p>
+<p><code>0000000010</code></p>
+<p>...</p>
+<p><code>1111111111</code></p>
+</blockquote>
+<p>This is the same as <observablehq-loading></observablehq-loading><!--:af086ce3:-->, i.e. <observablehq-loading></observablehq-loading><!--:f3eea5fe:-->.</p>
+<p>Therefore we have all the variables for the formula:</p>
+<ol>
+<li><strong>Outcomes as extreme as ours (or more):</strong> <observablehq-loading></observablehq-loading><!--:da3ce402:--> (we calculated this by adding up the ways for both tails).</li>
+<li><strong>Total possible outcomes:</strong> <observablehq-loading></observablehq-loading><!--:f3eea5fe-1:--></li>
+</ol>
+<p>To find the <strong><observablehq-loading></observablehq-loading><!--:543ad359-38:-->-value</strong>, we just divide the number of specific outcomes by the total number of possible outcomes.
+Start with one tail:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:f5b61053:--></p>
+</blockquote>
+<p>Then for the other tail:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:0bc3f090:--></p>
+</blockquote>
+<p>And in the end we add them up:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:f13b6260:--></p>
+</blockquote>
+<p>This is the chart from the beginning of this section, read out loud: the orange bars hold <observablehq-loading></observablehq-loading><!--:da3ce402-1:--> of the <observablehq-loading></observablehq-loading><!--:f3eea5fe-2:--> sequences.
+It is also what the simulation in <a href="#what-would-a-fair-coin-do">What Would a Fair Coin Do?</a> was estimating, by trying the experiment many times instead of counting.</p>
+<h2 id="computing-the-value-in-different-programming-languages" tabindex="-1"><a class="observablehq-header-anchor" href="#computing-the-value-in-different-programming-languages">Computing the <observablehq-loading></observablehq-loading><!--:543ad359-39:-->-Value in Different Programming Languages</a></h2>
+<p>All three examples compute the two-tailed <observablehq-loading></observablehq-loading><!--:543ad359-40:-->-value for our running example, <observablehq-loading></observablehq-loading><!--:568ce894-26:--> Heads in <observablehq-loading></observablehq-loading><!--:06ecc641-34:--> tosses, and should print <observablehq-loading></observablehq-loading><!--:dc19c5fc:-->.</p>
+<h3 id="r" tabindex="-1"><a class="observablehq-header-anchor" href="#r">R</a></h3>
+<p><code>R</code> is a statistical programming language that is great for statistics and data analysis.</p>
+<p>The code:</p>
+<pre data-language="r"><code class="language-r">n <span class="hljs-operator">&lt;-</span> 10
+k <span class="hljs-operator">&lt;-</span> 7
+binom.test<span class="hljs-punctuation">(</span>k<span class="hljs-punctuation">,</span>n<span class="hljs-punctuation">,</span>p<span class="hljs-operator">=</span><span class="hljs-number">0.5</span><span class="hljs-punctuation">,</span>alternative<span class="hljs-operator">=</span><span class="hljs-string">'two.sided'</span><span class="hljs-punctuation">)</span>
+</code></pre>
+<p>In a Docker friendly one liner:</p>
+<pre data-language="powershell"><code class="language-powershell">docker run <span class="hljs-literal">--rm</span> <span class="hljs-built_in">r</span><span class="hljs-literal">-base</span> Rscript <span class="hljs-literal">-e</span> <span class="hljs-string">"n&lt;-10; k&lt;-7; res&lt;-binom.test(k,n,p=0.5,alternative='two.sided'); cat(sprintf('n=%d k=%d p-value=%g\n',n,k,res`$p.value))"</span>
+</code></pre>
+<h3 id="julia" tabindex="-1"><a class="observablehq-header-anchor" href="#julia">Julia</a></h3>
+<p><code>Julia</code> is a high-level, high-performance dynamic programming language for technical computing.</p>
+<pre data-language="julia"><code class="language-julia"><span class="hljs-keyword">import</span> Pkg
+Pkg.activate(; temp=<span class="hljs-literal">true</span>)
+Pkg.add(<span class="hljs-string">"HypothesisTests"</span>)
+
+<span class="hljs-keyword">using</span> HypothesisTests
+pvalue(BinomialTest(<span class="hljs-number">7</span>, <span class="hljs-number">10</span>, <span class="hljs-number">0.5</span>))
+</code></pre>
+<p>In a Docker friendly one liner:</p>
+<pre data-language="powershell"><code class="language-powershell">docker run <span class="hljs-literal">--rm</span> julia:<span class="hljs-number">1.9</span>.<span class="hljs-number">3</span> julia <span class="hljs-literal">-e</span> <span class="hljs-string">'import Pkg; Pkg.activate(; temp=true); Pkg.add(\"HypothesisTests\"); using HypothesisTests; println(pvalue(BinomialTest(7, 10, 0.5)))'</span>
+</code></pre>
+<h3 id="python" tabindex="-1"><a class="observablehq-header-anchor" href="#python">Python</a></h3>
+<p>With <code>scipy</code>:</p>
+<pre data-language="python"><code class="language-python"><span class="hljs-keyword">from</span> scipy.stats <span class="hljs-keyword">import</span> binomtest
+
+n = <span class="hljs-number">10</span>
+k = <span class="hljs-number">7</span>
+
+<span class="hljs-built_in">print</span>(binomtest(k, n, p=<span class="hljs-number">0.5</span>, alternative=<span class="hljs-string">"two-sided"</span>).pvalue)
+</code></pre>
+<p>With nothing but the standard library, following the formula from the math section word for word (it assumes <observablehq-loading></observablehq-loading><!--:10890db4-1:-->):</p>
+<pre data-language="python"><code class="language-python"><span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> comb
+
+n = <span class="hljs-number">10</span>
+k = <span class="hljs-number">7</span>
+
+p_value = <span class="hljs-number">2</span> * <span class="hljs-built_in">sum</span>(comb(n, i) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(k, n + <span class="hljs-number">1</span>)) / <span class="hljs-number">2</span>**n
+<span class="hljs-built_in">print</span>(p_value)
+</code></pre>
+<p>In a Docker friendly one liner:</p>
+<pre data-language="powershell"><code class="language-powershell">docker run <span class="hljs-literal">--rm</span> python:<span class="hljs-number">3.12</span><span class="hljs-literal">-alpine</span> python <span class="hljs-literal">-c</span> <span class="hljs-string">"from math import comb; n=10; k=7; print(2 * sum(comb(n, i) for i in range(k, n + 1)) / 2**n)"</span>
+</code></pre>
+<h2 id="further-reading" tabindex="-1"><a class="observablehq-header-anchor" href="#further-reading">Further Reading</a></h2>
+<h3 id="binomial-tests" tabindex="-1"><a class="observablehq-header-anchor" href="#binomial-tests">Binomial Tests</a></h3>
+<p>Binomial tests are a type of statistical test that is used to determine if there is a significant difference between the expected and observed number of successes in a sample.</p>
+<p>Why is it called "binomial"? Because it is based on the binomial distribution, which is a probability distribution that models the number of successes in a fixed number of independent Bernoulli trials.</p>
+<p>References:</p>
+<ol>
+<li><a href="https://en.wikipedia.org/wiki/Binomial_test" target="_blank" rel="noopener noreferrer">Wikipedia: Binomial Test</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Binomial_distribution" target="_blank" rel="noopener noreferrer">Wikipedia: Binomial Distribution</a></li>
+</ol>
+<h3 id="two-tailed-vs-one-tailed-tests" tabindex="-1"><a class="observablehq-header-anchor" href="#two-tailed-vs-one-tailed-tests">Two-tailed vs One-tailed Tests</a></h3>
+<p>In the coin toss example, we used a two-tailed test because we were interested in both extreme events (high tails and low tails), corresponding to the coin either being rigged for Heads or Tails.</p>
+<p>If we want to limit the test to one tail, we need to decide which tail we are interested in.</p>
+<p>If testing heads bias (the alternative is <observablehq-loading></observablehq-loading><!--:e70f3b4c:-->):</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:3fbefc71:--></p>
+</blockquote>
+<p>If testing tails bias (the alternative is <observablehq-loading></observablehq-loading><!--:241762de:-->):</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:baa2a6c1:--></p>
+</blockquote>
+<p>For the two-tailed test, the formula can be written in a compact, general form.</p>
+<p>Under <observablehq-loading></observablehq-loading><!--:2ccee10a-5:-->, the number of heads <observablehq-loading></observablehq-loading><!--:cf546aab:--> follows a binomial distribution:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:ee387c1f:--></p>
+</blockquote>
+<p>The <observablehq-loading></observablehq-loading><!--:543ad359-41:-->-value is:</p>
+<blockquote>
+<p><observablehq-loading></observablehq-loading><!--:51734b05:--></p>
+</blockquote>
+</main>
+<footer id="observablehq-footer">
+<nav><a rel="prev" href="./"><span>Weblog (preview)</span></a><a rel="next" href="./nodejs-unit-test-starter"><span>Node.js Unit Test Starter</span></a></nav>
+<div>Built with <a href="https://observablehq.com/" target="_blank" rel="noopener noreferrer">Observable</a> on <a title="2026-12-19T14:27:29">Dec 19, 2026</a>.</div>
+</footer>
+</div>
+</body>
+</html>
